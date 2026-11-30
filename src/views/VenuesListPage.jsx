@@ -28,7 +28,7 @@ export const VenuesListPage = ({ locale = 'es' }) => {
               <div className="hero_title_row">
                 <img 
                   loading="eager" 
-                  fetchpriority="high"
+                  decoding="async"
                   src="/images/gifs/Discoball.gif" 
                   alt="Disco Ball Hangout Izquierda" 
                   className="heart_title_flame left hero_gif_discoball" 
@@ -40,7 +40,7 @@ export const VenuesListPage = ({ locale = 'es' }) => {
                 </h1>
                 <img 
                   loading="eager" 
-                  fetchpriority="high"
+                  decoding="async"
                   src="/images/gifs/Discoball.gif" 
                   alt="Disco Ball Hangout Derecha" 
                   className="heart_title_flame right hero_gif_discoball" 

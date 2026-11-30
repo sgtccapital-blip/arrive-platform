@@ -28,7 +28,7 @@ export const updateHeadMetadata = ({
   description,
   canonicalUrl,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1',
-  ogImage = `${BASE_CANONICAL_URL}/images/right-nav.avif`,
+  ogImage = `${BASE_CANONICAL_URL}/images/hangout-logo.png`,
   ogType = 'website',
   locale = 'es',
   pathname = '/',

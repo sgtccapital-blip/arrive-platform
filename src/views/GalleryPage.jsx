@@ -262,7 +262,7 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
               <div className="hero_title_row">
                 <img 
                   loading="eager" 
-                  fetchpriority="high"
+                  decoding="async"
                   src="/images/gifs/Discoball.gif" 
                   alt="Disco Ball Hangout Left" 
                   className="heart_title_flame left hero_gif_discoball" 
@@ -274,7 +274,7 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
                 </h1>
                 <img 
                   loading="eager" 
-                  fetchpriority="high"
+                  decoding="async"
                   src="/images/gifs/Discoball.gif" 
                   alt="Disco Ball Hangout Right" 
                   className="heart_title_flame right hero_gif_discoball" 

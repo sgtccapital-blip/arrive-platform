@@ -1,30 +1,33 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { HeroBanner } from './components/HeroBanner';
 import { FilterBar } from './components/FilterBar';
 import { EventCard } from './components/EventCard';
-import { EventDetailModal } from './components/EventDetailModal';
-import { BookVipModal } from './components/BookVipModal';
 import { MenuDrawer } from './components/MenuDrawer';
-import { CouponModal } from './components/CouponModal';
-import { MyPassesModal } from './components/MyPassesModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
-import { AdminPanel } from './components/AdminPanel';
 import { Footer } from './components/Footer';
 import { Calendar, CheckCircle, Info } from 'lucide-react';
 
-// Full-page views (SEO-first)
-import { VenuePage } from './views/VenuePage';
-import { VenuesListPage } from './views/VenuesListPage';
-import { ConciergePage } from './views/ConciergePage';
-import { BlogListPage } from './views/BlogListPage';
-import { BlogPostPage } from './views/BlogPostPage';
-import { GuidesPage } from './views/GuidesPage';
+// Full-page views (SEO-first) and heavy modals are code-split per route
+import {
+  VenuePage,
+  VenuesListPage,
+  ConciergePage,
+  BlogListPage,
+  BlogPostPage,
+  GuidesPage,
+  DirectoryPage,
+  InfoPage,
+  GalleryPage,
+  EventDetailModal,
+  BookVipModal,
+  MyPassesModal,
+  CouponModal,
+  AdminPanel,
+  prefetchCommonChunks
+} from './router/routeViews';
 import { getGuidesPage } from './seo/guides';
-import { DirectoryPage } from './views/DirectoryPage';
-import { InfoPage } from './views/InfoPage';
-import { GalleryPage } from './views/GalleryPage';
 import { getEditorialPage } from './seo/editorial';
 import { getBlogPostBySlug } from './data/blogData';
 import { INFO_PAGES } from './data/infoPagesData';
@@ -49,6 +52,10 @@ export const App = () => {
     notification,
     selectedEvent,
     setSelectedEvent,
+    selectedBenefit,
+    isPassesModalOpen,
+    isBookVipModalOpen,
+    isAdminModalOpen,
     setSelectedCategory,
     setSelectedDay,
     setLocale
@@ -56,6 +63,9 @@ export const App = () => {
 
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const { currentPath, route, navigate } = useRouter();
+
+  // Warm the most-used modal chunks once the first paint is done
+  useEffect(() => { prefetchCommonChunks(); }, []);
 
   const locale = route.locale || 'es';
   const isEs = locale === 'es';
@@ -113,7 +123,7 @@ export const App = () => {
           pathname: `/${locale}/events/${enriched.slug}/`,
           locale,
           ogType: 'article',
-          ogImage: `${BASE_CANONICAL_URL}${foundEvent.image || '/images/right-nav.avif'}`,
+          ogImage: `${BASE_CANONICAL_URL}${foundEvent.image || '/images/hangout-logo.png'}`,
           breadcrumbs: [
             { name: locale === 'es' ? 'Inicio' : 'Home', path: `/${locale}/` },
             { name: locale === 'es' ? 'Eventos' : 'Events', path: `/${locale}/panama/events/` },
@@ -154,7 +164,7 @@ export const App = () => {
           pathname: `/${locale}/venues/${enriched.slug}/`,
           locale,
           ogType: 'restaurant',
-          ogImage: `${BASE_CANONICAL_URL}${foundVenue.coverImage || '/images/right-nav.avif'}`,
+          ogImage: `${BASE_CANONICAL_URL}${foundVenue.coverImage || '/images/hangout-logo.png'}`,
           breadcrumbs: [
             { name: locale === 'es' ? 'Inicio' : 'Home', path: `/${locale}/` },
             { name: locale === 'es' ? 'Locales' : 'Venues', path: `/${locale}/venues/` },
@@ -408,6 +418,7 @@ export const App = () => {
       />
 
       {/* ── PAGE ROUTING ── */}
+      <Suspense fallback={<div className="route_loading" aria-busy="true" style={{ minHeight: '100vh' }} />}>
       {route.type === 'not_found' && <main style={{padding:'10rem 2rem'}}><h1>{locale === 'es' ? 'Página no encontrada' : 'Page not found'}</h1><a href={`/${locale}/explore/`}>{locale === 'es' ? 'Explorar Panamá' : 'Explore Panama'}</a></main>}
       {isVenuePage && (
         <VenuePage venueSlug={route.params.venueSlug} locale={locale} />
@@ -444,6 +455,7 @@ export const App = () => {
       {isGalleryPage && (
         <GalleryPage locale={locale} navigate={navigate} />
       )}
+      </Suspense>
 
       {isHomePage && (
         <>
@@ -537,12 +549,14 @@ export const App = () => {
         onOpenMenu={() => setIsDrawerOpen(true)}
       />
 
-      {/* Modals — Only BookVIP remains as popup */}
-      <EventDetailModal />
-      <BookVipModal />
-      <MyPassesModal />
-      <CouponModal />
-      <AdminPanel />
+      {/* Modals — code-split, only mounted (and downloaded) when opened */}
+      <Suspense fallback={null}>
+        {selectedEvent && <EventDetailModal />}
+        {isBookVipModalOpen && <BookVipModal />}
+        {isPassesModalOpen && <MyPassesModal />}
+        {selectedBenefit && <CouponModal />}
+        {isAdminModalOpen && <AdminPanel />}
+      </Suspense>
       <MenuDrawer 
         isOpen={isDrawerOpen} 
         onClose={() => setIsDrawerOpen(false)} 

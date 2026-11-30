@@ -10,11 +10,49 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { INITIAL_EVENTS } from '../src/data/initialData.js';
 import { getGuidesPage, guidesHtml, getAllGuidePaths, BLOG_TO_GUIDE_REDIRECTS } from '../src/seo/guides.js';
+import { parseRoute } from '../src/router/routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const BASE_URL = 'https://hangoutpanama.com';
+
+// -------------------------------------------------------------------------
+// Per-route <link rel="modulepreload"> so the code-split view chunk downloads
+// in parallel with the main bundle (instead of after it) on mobile networks.
+// Mirrors VIEW_BY_ROUTE in src/router/routeViews.js.
+// -------------------------------------------------------------------------
+const ROUTE_VIEW_SOURCES = {
+  venue: 'src/views/VenuePage.jsx',
+  venues_list: 'src/views/VenuesListPage.jsx',
+  concierge: 'src/views/ConciergePage.jsx',
+  blog_list: 'src/views/BlogListPage.jsx',
+  blog_post: 'src/views/BlogPostPage.jsx',
+  guides: 'src/views/GuidesPage.jsx',
+  directory: 'src/views/DirectoryPage.jsx',
+  info_page: 'src/views/InfoPage.jsx',
+  gallery: 'src/views/GalleryPage.jsx',
+  event: 'src/components/EventDetailModal.jsx'
+};
+const VITE_MANIFEST_PATH = path.join(DIST_DIR, '.vite', 'manifest.json');
+const VITE_MANIFEST = fs.existsSync(VITE_MANIFEST_PATH) ? JSON.parse(fs.readFileSync(VITE_MANIFEST_PATH, 'utf-8')) : null;
+const routePreloadTags = (relPath) => {
+  if (!VITE_MANIFEST) return '';
+  const source = ROUTE_VIEW_SOURCES[parseRoute('/' + relPath).type];
+  if (!source || !VITE_MANIFEST[source]) return '';
+  // Chunks already referenced by the entry are preloaded by Vite itself.
+  const entryKey = Object.keys(VITE_MANIFEST).find((k) => VITE_MANIFEST[k].isEntry);
+  const skip = new Set([entryKey, ...(VITE_MANIFEST[entryKey]?.imports || [])]);
+  const files = [];
+  const walk = (key) => {
+    if (skip.has(key) || !VITE_MANIFEST[key]) return;
+    skip.add(key);
+    files.push(VITE_MANIFEST[key].file);
+    (VITE_MANIFEST[key].imports || []).forEach(walk);
+  };
+  walk(source);
+  return files.map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join('\n    ');
+};
 
 // Canonical Data definitions
 const VENUES = [
@@ -930,6 +968,8 @@ export const prerenderAllPages = async () => {
     customizedHtml = customizedHtml.replace(/<meta\s+(?:name|property)="(?:title|keywords|description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, '');
     customizedHtml = customizedHtml.replace('</head>', `<meta name="description" content="${escapeHtml(page.description)}"/><meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"/><meta property="og:title" content="${escapeHtml(page.title)}"/><meta property="og:description" content="${escapeHtml(page.description)}"/><meta property="og:url" content="${canonicalUrl}"/><meta property="og:type" content="${editorial?.post || gp?.kind === 'article' ? 'article':'website'}"/><meta property="og:image" content="${ogImage}"/><meta property="og:locale" content="${pageLocale==='es'?'es_PA':'en_US'}"/><meta name="twitter:card" content="${ogImage.endsWith('hangout-logo.png') ? 'summary' : 'summary_large_image'}"/><meta name="twitter:image" content="${ogImage}"/><meta name="twitter:title" content="${escapeHtml(page.title)}"/><meta name="twitter:description" content="${escapeHtml(page.description)}"/>\n</head>`);
     customizedHtml = customizedHtml.replace('</head>',  `${hreflangTags}\n${jsonLdTag}\n</head>`);
+    const preloadTags = routePreloadTags(page.relPath);
+    if (preloadTags) customizedHtml = customizedHtml.replace('</head>', `    ${preloadTags}\n</head>`);
 
     fs.writeFileSync(path.join(targetDir, 'index.html'), customizedHtml, 'utf-8');
     generatedCount++;
