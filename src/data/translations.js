@@ -93,7 +93,7 @@ export const TRANSLATIONS = {
     lineup: { es: 'LINEUP:', en: 'LINEUP:' },
     ticketsQr: { es: 'ENTRADAS / QR', en: 'TICKETS / QR' },
     bookVipZone: { es: 'RESERVA VIP', en: 'VIP RESERVATION' },
-    consumableText: { es: '100% CANJEABLE EN CONSUMO', en: '100% REDEEMABLE IN FOOD & DRINKS' },
+    consumableText: { es: '100% CONSUMO', en: '100% CONSUMABLE' },
     venuePhotos: { es: 'FOTOS DEL VENUE', en: 'VENUE PHOTOS' },
     photosCount: { es: 'fotos', en: 'photos' },
     viewProfileAndBookings: { es: 'VER PERFIL & RESERVAS', en: 'VIEW PROFILE & BOOKINGS' },

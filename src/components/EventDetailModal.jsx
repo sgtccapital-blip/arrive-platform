@@ -203,9 +203,15 @@ export const EventDetailModal = () => {
   const genres = (ev.musicGenres && ev.musicGenres.length > 0) ? ev.musicGenres : (ev.genre ? [ev.genre] : []);
   const isAfterParty = normalizeText(cleanVenue).includes('rosalia') || ev.afterPartyTime;
   const currency = ev.currency || '$';
-  const ticketPriceLabel = ev.price > 0
-    ? `${isEs ? 'DESDE' : 'FROM'} ${currency}${ev.price}`
-    : (isEs ? 'PASE GRATIS' : 'FREE PASS');
+  const hasFreeTickets = ev.price === 0 || 
+    Boolean(ev.ticketTiers && ev.ticketTiers.some(t => t.price === 0)) ||
+    /gratis|free/i.test(ev.perkHeadline || '') ||
+    /gratis|free/i.test(ev.description || '');
+
+  const ticketBtnLabel = hasFreeTickets
+    ? (isEs ? 'TICKETS GRATIS' : 'FREE TICKETS')
+    : 'TICKETS';
+
   const perks = [
     ...(ev.perkHeadline ? [{ text: ev.perkHeadline.replace(/^[^\w¡¿]+/, ''), highlight: true }] : []),
     ...((ev.perksIncluded || []).map((p) => ({ text: p })))
@@ -218,10 +224,10 @@ export const EventDetailModal = () => {
         target="_blank"
         rel="noopener noreferrer"
         className={`evd_cta evd_cta_outline ${className}`}
+        aria-label={ticketBtnLabel}
       >
-        <Ticket size={15} />
-        <span>{isEs ? 'ENTRADAS' : 'TICKETS'}</span>
-        <strong>{ticketPriceLabel}</strong>
+        <Ticket size={15} style={{ flexShrink: 0 }} />
+        <span>{ticketBtnLabel}</span>
       </a>
     ) : null
   );
@@ -231,9 +237,8 @@ export const EventDetailModal = () => {
       <span className="evd_cta_main">
         <Crown size={14} style={{ flexShrink: 0 }} />
         <span>{isEs ? 'RESERVA VIP' : 'VIP RESERVATION'}</span>
-        {ev.vipPrice > 0 && <strong>{isEs ? 'DESDE' : 'FROM'} {currency}{ev.vipPrice}</strong>}
       </span>
-      <span className="evd_cta_sub">{isEs ? '100% CANJEABLE EN CONSUMO' : 'FULLY REDEEMABLE'}</span>
+      <span className="evd_cta_sub">{isEs ? '100% CONSUMO' : '100% CONSUMABLE'}</span>
     </button>
   );
 
@@ -381,7 +386,7 @@ export const EventDetailModal = () => {
         <section className="evd_section">
           <h2 className="evd_h2">{isEs ? 'ZONA VIP' : 'VIP ZONE'}</h2>
           <p className="evd_h2_sub">
-            {isEs ? 'MESAS Y BOTELLAS • 100% CANJEABLE EN CONSUMO' : 'TABLES & BOTTLES • FULLY REDEEMABLE'}
+            {isEs ? 'MESAS Y BOTELLAS • 100% CONSUMO' : 'TABLES & BOTTLES • 100% CONSUMABLE'}
           </p>
           {matchedVenue?.coverImage && (
             <div className="evd_vip_image">
@@ -510,9 +515,9 @@ export const EventDetailModal = () => {
         {/* ── Sticky mobile action bar ── */}
         <div className={`evd_sticky_bar ${heroCtasVisible ? 'is_hidden' : ''}`} aria-hidden={heroCtasVisible}>
           {ev.ticketUrl && (
-            <a href={ev.ticketUrl} target="_blank" rel="noopener noreferrer" className="evd_sticky_ticket" aria-label={isEs ? 'Entradas' : 'Tickets'}>
+            <a href={ev.ticketUrl} target="_blank" rel="noopener noreferrer" className="evd_sticky_ticket" aria-label={ticketBtnLabel}>
               <Ticket size={16} />
-              <span>{ticketPriceLabel}</span>
+              <span>{ticketBtnLabel}</span>
             </a>
           )}
           <button type="button" className="evd_sticky_vip" onClick={handleOpenVipModal}>

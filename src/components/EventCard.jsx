@@ -304,7 +304,7 @@ export const EventCard = ({ event }) => {
             <span>{isEs ? 'RESERVA VIP' : 'VIP RESERVATION'}</span>
             <span className="vip_champagne_emoji">🍾</span>
           </div>
-          <p className="para_12px">{isEs ? '100% CANJEABLE EN CONSUMO' : '100% REDEEMABLE IN FOOD & DRINKS'}</p>
+          <p className="para_12px">{isEs ? '100% CONSUMO' : '100% CONSUMABLE'}</p>
         </button>
       </div>
     </article>
