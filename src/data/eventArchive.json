@@ -268,5 +268,95 @@
     "date": "Viernes, 27 Noviembre 2026",
     "eventDate": "2026-11-27T21:00:00",
     "image": "/images/events-nov/flyer-event-11.jpg"
+  },
+  {
+    "slug": "terraplen-rooftop-ladies-first-dj-joseph-miercoles-2-de-diciembre",
+    "title": "TERRAPLÉN LADIES FIRST",
+    "venueSlug": "terraplen-rooftop",
+    "venueName": "Terraplén Rooftop",
+    "date": "Miércoles, 2 Diciembre 2026",
+    "eventDate": "2026-12-02T17:00:00",
+    "image": "/images/events-dic/flyer-terraplen-ladies-first-02-dic.jpg"
+  },
+  {
+    "slug": "terraplen-rooftop-welcome-to-bebiembre-dj-joshua-jueves-3-de-diciembre",
+    "title": "TERRAPLÉN WELCOME TO BEBIEMBRE",
+    "venueSlug": "terraplen-rooftop",
+    "venueName": "Terraplén Rooftop",
+    "date": "Jueves, 3 Diciembre 2026",
+    "eventDate": "2026-12-03T22:00:00",
+    "image": "/images/events-dic/flyer-terraplen-bebiembre-03-dic.jpg"
+  },
+  {
+    "slug": "terraplen-rooftop-rnb-y-reggaeton-viejito-party-viernes-4-de-diciembre",
+    "title": "TERRAPLÉN R&B & REGGAETON VIEJITO",
+    "venueSlug": "terraplen-rooftop",
+    "venueName": "Terraplén Rooftop",
+    "date": "Viernes, 4 Diciembre 2026",
+    "eventDate": "2026-12-04T17:00:00",
+    "image": "/images/events-dic/flyer-terraplen-viejito-04-dic.jpg"
+  },
+  {
+    "slug": "terraplen-piso-002-retro-party-vol-4-viernes-4-de-diciembre",
+    "title": "TERRAPLÉN PISO 002: RETRO PARTY VOL. 4",
+    "venueSlug": "terraplen-rooftop",
+    "venueName": "Terraplén Rooftop",
+    "date": "Viernes, 4 Diciembre 2026",
+    "eventDate": "2026-12-04T21:00:00",
+    "image": "/images/events-dic/flyer-terraplen-002-retro-fiesta-04-dic.jpg"
+  },
+  {
+    "slug": "terraplen-rooftop-boiler-reggaeton-dj-joshua-sabado-5-de-diciembre",
+    "title": "TERRAPLÉN BOILER REGGAETON",
+    "venueSlug": "terraplen-rooftop",
+    "venueName": "Terraplén Rooftop",
+    "date": "Sábado, 5 Diciembre 2026",
+    "eventDate": "2026-12-05T22:00:00",
+    "image": "/images/events-dic/flyer-terraplen-boiler-05-dic.jpg"
+  },
+  {
+    "slug": "terraplen-rooftop-limpieza-de-playa-santo-domingo-domingo-6-de-diciembre",
+    "title": "TERRAPLÉN LIMPIEZA DE PLAYA",
+    "venueSlug": "terraplen-rooftop",
+    "venueName": "Terraplén Rooftop",
+    "date": "Domingo, 6 Diciembre 2026",
+    "eventDate": "2026-12-06T15:00:00",
+    "image": "/images/events-dic/flyer-terraplen-limpieza-playa-06-dic.jpg"
+  },
+  {
+    "slug": "piano-bar-reset-miercoles-2-de-diciembre",
+    "title": "PIANO BAR: RE-SET",
+    "venueSlug": "piano-bar",
+    "venueName": "Piano Bar Panamá",
+    "date": "Miércoles, 2 Diciembre 2026",
+    "eventDate": "2026-12-02T21:00:00",
+    "image": "/images/events-dic/flyer-piano-bar-reset-02-dic.jpg"
+  },
+  {
+    "slug": "piano-bar-desahogo-night-secret-santa-edition-jueves-3-de-diciembre",
+    "title": "PIANO BAR: DESAHOGO NIGHT — SECRET SANTA",
+    "venueSlug": "piano-bar",
+    "venueName": "Piano Bar Panamá",
+    "date": "Jueves, 3 Diciembre 2026",
+    "eventDate": "2026-12-03T21:00:00",
+    "image": "/images/events-dic/flyer-piano-bar-desahogo-03-dic.jpg"
+  },
+  {
+    "slug": "piano-bar-reggaeton-viejito-party-viernes-4-de-diciembre",
+    "title": "PIANO BAR: REGGAETON VIEJITO PARTY",
+    "venueSlug": "piano-bar",
+    "venueName": "Piano Bar Panamá",
+    "date": "Viernes, 4 Diciembre 2026",
+    "eventDate": "2026-12-04T21:00:00",
+    "image": "/images/events-dic/flyer-piano-bar-viejito-04-dic.jpg"
+  },
+  {
+    "slug": "piano-bar-she-deserves-to-dream-wine-and-brush-sabado-12-de-diciembre",
+    "title": "SHE DESERVES TO DREAM",
+    "venueSlug": "piano-bar",
+    "venueName": "Piano Bar Panamá",
+    "date": "Sábado, 12 Diciembre 2026",
+    "eventDate": "2026-12-12T18:00:00",
+    "image": "/images/events-dic/flyer-piano-bar-she-deserves-to-dream-12-dic.jpg"
   }
 ]
