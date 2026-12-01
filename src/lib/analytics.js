@@ -1,7 +1,14 @@
 // =========================================================================
-// HANGOUT PLATFORM — GOOGLE ANALYTICS 4 (gtag.js) WITH CONSENT MODE v2
-// No-op until a Measurement ID is configured, so local/dev builds and
-// previews never report. Never send personal data (names, phones, emails).
+// HANGOUT PLATFORM — GOOGLE ANALYTICS 4 (gtag.js) + GOOGLE TAG MANAGER
+// WITH CONSENT MODE v2
+// No-op outside the production domain, so local/dev builds and previews
+// never report. Never send personal data (names, phones, emails).
+//
+// GA4 is installed directly here (page views + business events). GTM is a
+// container for extra marketing tags. Do NOT add a GA4 Configuration/Google
+// tag for the same G- ID inside GTM, or every page view is counted twice.
+// GTM triggers can use the dataLayer events pushed below: `virtual_page_view`
+// and the business events (whatsapp_click, generate_lead, vip_booking_submit…).
 // =========================================================================
 
 // Public GA4 web-stream ID (e.g. "G-ABC123XYZ"). It is not a secret.
@@ -9,6 +16,10 @@
 const DEFAULT_MEASUREMENT_ID = 'G-NFL19T48RM';
 
 export const GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || DEFAULT_MEASUREMENT_ID).trim();
+
+// Public Google Tag Manager container ID. VITE_GTM_ID overrides it.
+const DEFAULT_GTM_ID = 'GTM-MZLMN9ZB';
+export const GTM_ID = (import.meta.env.VITE_GTM_ID || DEFAULT_GTM_ID).trim();
 
 // Only report from the real domain, never from localhost or *.vercel.app.
 const PRODUCTION_HOSTS = ['hangoutpanama.com', 'www.hangoutpanama.com'];
@@ -25,7 +36,7 @@ const CONSENT_KEY = 'hangout_analytics_consent'; // 'granted' | 'denied'
 let started = false;
 
 const enabled = () =>
-  typeof window !== 'undefined' && Boolean(GA_ID) && PRODUCTION_HOSTS.includes(window.location.hostname);
+  typeof window !== 'undefined' && Boolean(GA_ID || GTM_ID) && PRODUCTION_HOSTS.includes(window.location.hostname);
 
 function gtag() {
   window.dataLayer.push(arguments);
@@ -64,13 +75,18 @@ export function initAnalytics() {
 
   gtag('js', new Date());
   // Page views are sent manually on every SPA route change (trackPageView).
-  gtag('config', GA_ID, { send_page_view: false });
+  if (GA_ID) gtag('config', GA_ID, { send_page_view: false });
+  if (GTM_ID) window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
-  const load = () => {
+  const addScript = (src) => {
     const s = document.createElement('script');
     s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
+    s.src = src;
     document.head.appendChild(s);
+  };
+  const load = () => {
+    if (GA_ID) addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`);
+    if (GTM_ID) addScript(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(GTM_ID)}`);
   };
   // Keep the tag off the critical path: load after the page is interactive.
   if (document.readyState === 'complete') setTimeout(load, 0);
@@ -85,22 +101,30 @@ export function setAnalyticsConsent(granted) {
   } catch {
     /* private mode: consent applies to this visit only */
   }
-  if (started) gtag('consent', 'update', consentState(granted));
+  if (started) {
+    gtag('consent', 'update', consentState(granted));
+    window.dataLayer.push({ event: 'consent_update', analytics_consent: granted ? 'granted' : 'denied' });
+  }
 }
 
 export function trackPageView(path) {
   if (!started) return;
-  gtag('event', 'page_view', {
+  const page = {
     page_location: window.location.origin + path + window.location.search,
     page_path: path,
     page_title: document.title,
     language: document.documentElement.lang || undefined
-  });
+  };
+  if (GA_ID) gtag('event', 'page_view', page);
+  window.dataLayer.push({ event: 'virtual_page_view', ...page });
 }
 
 export function trackEvent(name, params = {}) {
   if (!started) return;
-  gtag('event', name, { ...params, page_path: window.location.pathname });
+  const payload = { ...params, page_path: window.location.pathname };
+  if (GA_ID) gtag('event', name, payload);
+  // Plain object for GTM custom-event triggers (gtag.js ignores these).
+  window.dataLayer.push({ event: name, ...payload });
 }
 
 // Every link or window.open to WhatsApp counts as a lead, wherever it lives.
