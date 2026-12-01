@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
@@ -242,7 +243,7 @@ export const ServicesModal = () => {
                             }}
                           >
                             <div className="concierge_restaurant_img_wrap">
-                              <img loading="lazy" decoding="async" 
+                              <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" loading="lazy" decoding="async" 
                                 src={venue.coverImage} 
                                 alt={venue.name} 
                                 className="concierge_restaurant_img"

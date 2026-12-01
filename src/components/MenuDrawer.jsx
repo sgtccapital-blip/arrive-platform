@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { X, Settings, MessageCircle, Crown, Camera } from 'lucide-react';
@@ -68,7 +69,7 @@ export const MenuDrawer = ({ isOpen, onClose, route }) => {
           <div className="menu_top_header">
             <span>{isEs ? 'CIUDAD DE PANAMÁ' : 'PANAMA CITY'}</span>
             <span className="menu_dot_separator">•</span>
-            <img loading="lazy" decoding="async" 
+            <Img sizes="120px" loading="lazy" decoding="async" 
               src="/images/hangout-logo-sm.png" 
               alt="HANGOUT NIGHTLIFE" 
               style={{ height: '46px', width: 'auto', display: 'inline-block', verticalAlign: 'middle' }}
@@ -222,7 +223,7 @@ export const MenuDrawer = ({ isOpen, onClose, route }) => {
 
           {/* Hangout Nightlife Brand Card */}
           <div className="menu_nightlife_card">
-            <img 
+            <Img 
               src="/images/right-nav.avif" 
               loading="lazy" 
               alt="Hangout Nightlife" 

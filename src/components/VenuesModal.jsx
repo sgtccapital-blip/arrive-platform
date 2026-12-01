@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
@@ -248,7 +249,7 @@ export const VenuesModal = () => {
 
         {/* ── VENUE HERO COVER ── */}
         <div className="venue_hero_banner">
-          <img loading="lazy" decoding="async" 
+          <Img loading="lazy" decoding="async" 
             src={selectedVenue.coverImage} 
             alt={selectedVenue.name} 
             className="venue_hero_image"
@@ -757,7 +758,7 @@ export const VenuesModal = () => {
                     className="venue_full_gallery_card"
                     onClick={() => setActiveLightboxIndex(idx)}
                   >
-                    <img 
+                    <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" 
                       src={imgObj.url} 
                       alt={imgObj.title} 
                       className="venue_full_gallery_thumb"
@@ -820,7 +821,7 @@ export const VenuesModal = () => {
                   {venueEvents.map((evt) => (
                     <div key={evt.id} className="venue_event_card">
                       <div className="venue_event_thumb_wrap">
-                        <img loading="lazy" decoding="async" src={evt.image} alt={evt.title} className="venue_event_thumb" />
+                        <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" loading="lazy" decoding="async" src={evt.image} alt={evt.title} className="venue_event_thumb" />
                         <span className="venue_event_date_badge">{evt.dateFormatted}</span>
                       </div>
                       <div className="venue_event_content">
@@ -893,7 +894,7 @@ export const VenuesModal = () => {
                 title="Clic para ver la siguiente imagen"
                 style={{ cursor: 'pointer' }}
               >
-                <img loading="lazy" decoding="async" 
+                <Img loading="lazy" decoding="async" 
                   src={selectedVenue.gallery[activeLightboxIndex].url} 
                   alt={selectedVenue.gallery[activeLightboxIndex].title} 
                   className="lightbox_img"

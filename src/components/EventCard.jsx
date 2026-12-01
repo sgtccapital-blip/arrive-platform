@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { Wine, MapPin, QrCode, Share2 } from 'lucide-react';
@@ -178,7 +179,7 @@ export const EventCard = ({ event }) => {
       <div className="event">
         {/* Poster Image */}
         <div className="event_image_wrapper">
-          <img 
+          <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" 
             src={event.image} 
             alt={event.imageAlt || `${event.title} en ${cleanVenueName}, Ciudad de Panamá`} 
             className="event_image"

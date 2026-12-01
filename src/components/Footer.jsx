@@ -1,3 +1,4 @@
+import Img from './Img';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { 
@@ -74,7 +75,7 @@ export const Footer = ({ locale = 'es', navigate }) => {
                 title="HANGOUT Home"
                 onClick={(e) => handleLinkClick(e, `/${locale}/`)}
               >
-                <img loading="lazy" decoding="async" 
+                <Img sizes="240px" loading="lazy" decoding="async" 
                   src="/images/hangout-logo.png" 
                   alt="Hangout Panamá" 
                   className="arrive_footer_logo_img"

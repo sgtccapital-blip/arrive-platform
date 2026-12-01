@@ -1,3 +1,4 @@
+import Img from './Img';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { Gift, Clock, MapPin, Tag, Check } from 'lucide-react';
@@ -10,7 +11,7 @@ export const BenefitCard = ({ benefit }) => {
   return (
     <article className="benefit-card">
       <div className="benefit-card-media">
-        <img 
+        <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" 
           src={benefit.image} 
           alt={benefit.partner} 
           className="benefit-card-image"

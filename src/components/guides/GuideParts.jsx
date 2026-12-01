@@ -1,3 +1,4 @@
+import Img from '../Img';
 import React from 'react';
 import { ArrowRight, Clock, CalendarDays, Crown, MapPin, Sparkles, Ticket, ExternalLink } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -130,7 +131,7 @@ export const GuideEvents = ({ events }) => (
         {events.map((e) => (
           <li key={e.id}>
             <a href={`/es/events/${e.slug}/`}>
-              <img src={e.image} alt={e.imageAlt || e.title} loading="lazy" decoding="async" width="64" height="64" />
+              <Img sizes="64px" src={e.image} alt={e.imageAlt || e.title} loading="lazy" decoding="async" width="64" height="64" />
               <span>
                 <small>{formatDate(e)} · {e.location}</small>
                 <strong>{e.title}</strong>

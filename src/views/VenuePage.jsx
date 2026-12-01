@@ -1,3 +1,4 @@
+import Img from '../components/Img';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { FaqSection } from '../components/FaqSection';
@@ -257,7 +258,7 @@ export const VenuePage = ({ venueSlug, locale = 'es' }) => {
 
       {/* ── HERO BANNER ── */}
       <header className="venue_page_hero">
-        <img loading="lazy" decoding="async" 
+        <Img priority
           src={selectedVenue.coverImage} 
           alt={`${selectedVenue.name} — ${selectedVenue.category} en ${selectedVenue.area}, Panamá`}
           className="venue_page_hero_img"
@@ -731,7 +732,7 @@ export const VenuePage = ({ venueSlug, locale = 'es' }) => {
             <div className="venue_gallery_grid_full">
               {selectedVenue.gallery?.map((imgObj, idx) => (
                 <div key={idx} className="venue_full_gallery_card" onClick={() => setActiveLightboxIndex(idx)}>
-                  <img src={imgObj.url} alt={imgObj.title} className="venue_full_gallery_thumb" loading="lazy"
+                  <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" src={imgObj.url} alt={imgObj.title} className="venue_full_gallery_thumb" loading="lazy"
                     onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80'; }}
                   />
                   <div className="venue_gallery_thumb_overlay">
@@ -770,7 +771,7 @@ export const VenuePage = ({ venueSlug, locale = 'es' }) => {
                 {venueEvents.map((evt) => (
                   <div key={evt.id} className="venue_event_card">
                     <div className="venue_event_thumb_wrap">
-                      <img loading="lazy" decoding="async" src={evt.image} alt={evt.title} className="venue_event_thumb" />
+                      <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" loading="lazy" decoding="async" src={evt.image} alt={evt.title} className="venue_event_thumb" />
                       <span className="venue_event_date_badge">{evt.dateFormatted}</span>
                     </div>
                     <div className="venue_event_content">
@@ -835,7 +836,7 @@ export const VenuePage = ({ venueSlug, locale = 'es' }) => {
               onClick={() => setActiveLightboxIndex((prev) => prev < selectedVenue.gallery.length - 1 ? prev + 1 : 0)}
               title={locale === 'es' ? "Clic para ver la siguiente imagen" : "Click to view next image"} style={{ cursor: 'pointer' }}
             >
-              <img loading="lazy" decoding="async" src={selectedVenue.gallery[activeLightboxIndex].url} alt={selectedVenue.gallery[activeLightboxIndex].title} className="lightbox_img"
+              <Img loading="lazy" decoding="async" src={selectedVenue.gallery[activeLightboxIndex].url} alt={selectedVenue.gallery[activeLightboxIndex].title} className="lightbox_img"
                 onError={(e) => { e.currentTarget.src = 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80'; }}
               />
             </div>

@@ -1,3 +1,4 @@
+import Img from '../components/Img';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { 
   Camera, 
@@ -260,10 +261,10 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
             <div className="heading_flex">
               {/* Discoball Flame Row */}
               <div className="hero_title_row">
-                <img 
+                <Img 
                   loading="eager" 
                   decoding="async"
-                  src="/images/gifs/Discoball.gif" 
+                  src="/images/gifs/discoball.webp" 
                   alt="Disco Ball Hangout Left" 
                   className="heart_title_flame left hero_gif_discoball" 
                   width="60"
@@ -272,10 +273,10 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
                 <h1 className="is-center hero_title_text">
                   {isEs ? 'Galería de Fotos • Hangout Girls' : 'Girls & Nightlife Photo Hub'}
                 </h1>
-                <img 
+                <Img 
                   loading="eager" 
                   decoding="async"
-                  src="/images/gifs/Discoball.gif" 
+                  src="/images/gifs/discoball.webp" 
                   alt="Disco Ball Hangout Right" 
                   className="heart_title_flame right hero_gif_discoball" 
                   width="60"
@@ -540,7 +541,7 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
                   >
                     {/* Media Container */}
                     <div className="gallery_card_media">
-                      <img 
+                      <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" 
                         src={photo.image} 
                         alt={photo.title[locale] || photo.title.es}
                         loading="lazy"
@@ -765,7 +766,7 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
             onClick={(e) => e.stopPropagation()}
             onDoubleClick={() => setIsZoomed(prev => !prev)}
           >
-            <img loading="lazy" decoding="async" 
+            <Img loading="lazy" decoding="async" 
               src={activePhoto.image} 
               alt={activePhoto.title[locale] || activePhoto.title.es}
               className="gallery_lightbox_img"

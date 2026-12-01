@@ -1,3 +1,4 @@
+import Img from '../components/Img';
 import { blogHref } from '../seo/guides';
 import React from 'react';
 import { editorialCopy } from '../seo/editorial';
@@ -57,7 +58,7 @@ export const BlogPostPage = ({ postSlug, locale = 'es' }) => {
 
             <div className="blog_post_meta_bar">
               <div className="blog_post_author_info">
-                <img loading="lazy" decoding="async" 
+                <Img sizes="48px" loading="lazy" decoding="async" 
                   src={post.author.avatar} 
                   alt={post.author.name} 
                   className="blog_author_avatar"
@@ -90,7 +91,7 @@ export const BlogPostPage = ({ postSlug, locale = 'es' }) => {
 
       {/* Featured Cover Image */}
       <div className="blog_post_cover_wrapper">
-        <img loading="eager" fetchPriority="high" decoding="async" width="1200" height="630"
+        <Img loading="eager" fetchPriority="high" decoding="async" width="1200" height="630"
           src={post.coverImage} 
           alt={isEs ? "Ilustración editorial de HANGOUT; no es una fotografía del destino" : "HANGOUT editorial illustration; not a destination photograph"} 
           className="blog_post_cover_img"
@@ -155,7 +156,7 @@ export const BlogPostPage = ({ postSlug, locale = 'es' }) => {
                 const relData = rel[locale] || rel.es;
                 return (
                   <a key={rel.id} href={blogHref(locale, rel.slug)} className="blog_related_card">
-                    <img loading="lazy" decoding="async" src={rel.coverImage} alt="" width="1200" height="630" className="blog_related_img" />
+                    <Img sizes="80px" loading="lazy" decoding="async" src={rel.coverImage} alt="" width="1200" height="630" className="blog_related_img" />
                     <div>
                       <span className="blog_related_cat">{rel.category}</span>
                       <h4 className="blog_related_card_title">{relData.title}</h4>

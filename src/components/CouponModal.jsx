@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { X, Copy, Check, QrCode, Sparkles, MapPin, Clock, ShieldAlert } from 'lucide-react';
@@ -45,7 +46,7 @@ export const CouponModal = () => {
         </button>
 
         <div style={{ position: 'relative', height: '200px', overflow: 'hidden' }}>
-          <img loading="lazy" decoding="async" 
+          <Img loading="lazy" decoding="async" 
             src={selectedBenefit.image} 
             alt={selectedBenefit.partner} 
             className="modal-hero-image"

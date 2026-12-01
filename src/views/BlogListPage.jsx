@@ -1,3 +1,4 @@
+import Img from '../components/Img';
 import { editorialCopy } from '../seo/editorial';
 import { blogHref } from '../seo/guides';
 import React, { useState } from 'react';
@@ -36,7 +37,7 @@ export const BlogListPage = ({ locale = 'es' }) => {
           <div className="home_hero_wrapper">
             <div className="heading_flex">
               <div className="hero_title_row">
-                <img 
+                <Img 
                   loading="eager" 
                   fetchPriority="high"
                   src="/images/hangout-star.svg" 
@@ -48,7 +49,7 @@ export const BlogListPage = ({ locale = 'es' }) => {
                 <h1 className="is-center hero_title_text">
                   {copy.blogTitle}
                 </h1>
-                <img 
+                <Img 
                   loading="eager" 
                   fetchPriority="high"
                   src="/images/hangout-star.svg" 
@@ -115,7 +116,7 @@ export const BlogListPage = ({ locale = 'es' }) => {
               <article key={post.id} className="blog_card">
                 <a href={blogHref(locale, post.slug)} className="blog_card_link">
                   <div className="blog_card_img_wrap">
-                    <img 
+                    <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" 
                       src={post.coverImage} 
                       alt="" width="1200" height="630" 
                       className="blog_card_img"
@@ -138,7 +139,7 @@ export const BlogListPage = ({ locale = 'es' }) => {
 
                     <div className="blog_card_footer">
                       <div className="blog_card_author">
-                        <img loading="lazy" decoding="async" 
+                        <Img sizes="48px" loading="lazy" decoding="async" 
                           src={post.author.avatar} 
                           alt={post.author.name} 
                           className="blog_author_avatar"

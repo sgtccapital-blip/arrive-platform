@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import {
@@ -299,7 +300,7 @@ export const EventDetailModal = () => {
         <div className="evd_layout">
           <div className="evd_flyer_col">
             <div className="evd_flyer">
-              <img src={ev.image} alt={ev.imageAlt || ev.title} fetchpriority="high" />
+              <Img sizes="(max-width: 900px) 100vw, 50vw" src={ev.image} alt={ev.imageAlt || ev.title} fetchpriority="high" />
             </div>
           </div>
 
@@ -390,7 +391,7 @@ export const EventDetailModal = () => {
           </p>
           {matchedVenue?.coverImage && (
             <div className="evd_vip_image">
-              <img loading="lazy" decoding="async" src={matchedVenue.coverImage} alt={isEs ? `Zona VIP en ${cleanVenue}` : `VIP zone at ${cleanVenue}`} />
+              <Img sizes="(max-width: 900px) 100vw, 50vw" loading="lazy" decoding="async" src={matchedVenue.coverImage} alt={isEs ? `Zona VIP en ${cleanVenue}` : `VIP zone at ${cleanVenue}`} />
             </div>
           )}
           <VipCta className="evd_cta_block" />
@@ -408,7 +409,7 @@ export const EventDetailModal = () => {
                   <li key={idx} className="evd_artist">
                     <div className="evd_avatar">
                       {showImg ? (
-                        <img
+                        <Img sizes="128px"
                           loading="lazy"
                           decoding="async"
                           src={artist.avatar}
@@ -454,7 +455,7 @@ export const EventDetailModal = () => {
           <div className="evd_gallery">
             {gallery.map((item, idx) => (
               <button type="button" key={idx} className="evd_gallery_item" onClick={() => setActiveLightboxIndex(idx)} aria-label={item.title}>
-                <img src={item.url} alt={item.title} loading="lazy" decoding="async" />
+                <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" src={item.url} alt={item.title} loading="lazy" decoding="async" />
                 <span className="evd_gallery_caption">
                   <span className="evd_gallery_tag">{item.category}</span>
                   <span className="evd_gallery_title">{item.title}<Maximize2 size={11} /></span>
@@ -473,7 +474,7 @@ export const EventDetailModal = () => {
               {relatedEvents.map((o) => (
                 <li key={o.id}>
                   <a href={`/${locale || 'es'}/events/${o.slug}/`} onClick={(e) => openRelated(e, o)} className="evd_related_card">
-                    <img src={o.image} alt={o.imageAlt || o.title} loading="lazy" decoding="async" />
+                    <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" src={o.image} alt={o.imageAlt || o.title} loading="lazy" decoding="async" />
                     <span className="evd_related_text">
                       <span className="evd_related_date">{formatEventDate(o, isEs)}</span>
                       <strong>{o.title}</strong>
@@ -534,7 +535,7 @@ export const EventDetailModal = () => {
                 <X size={20} />
               </button>
               <div className="lightbox_image_wrapper">
-                <img src={gallery[activeLightboxIndex].url} alt={gallery[activeLightboxIndex].title} className="lightbox_img" />
+                <Img src={gallery[activeLightboxIndex].url} alt={gallery[activeLightboxIndex].title} className="lightbox_img" />
               </div>
               <div className="lightbox_footer">
                 <div>

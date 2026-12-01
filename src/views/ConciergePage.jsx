@@ -1,3 +1,4 @@
+import Img from '../components/Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
@@ -73,7 +74,7 @@ export const ConciergePage = ({ locale = 'es' }) => {
             <div className="heading_flex">
               {/* Title with animated flaming heart gifs on both sides */}
               <div className="hero_title_row">
-                <img 
+                <Img 
                   loading="eager" 
                   fetchpriority="high"
                   src="/images/hangout-star.svg" 
@@ -85,7 +86,7 @@ export const ConciergePage = ({ locale = 'es' }) => {
                 <h1 className="is-center hero_title_text">
                   {isEs ? 'Concierge & VIP Services en Panamá' : 'Concierge & VIP Services in Panama'}
                 </h1>
-                <img 
+                <Img 
                   loading="eager" 
                   fetchpriority="high"
                   src="/images/hangout-star.svg" 
@@ -173,7 +174,7 @@ export const ConciergePage = ({ locale = 'es' }) => {
                             }}
                           >
                             <div className="concierge_restaurant_img_wrap">
-                              <img loading="lazy" decoding="async" src={venue.coverImage} alt={venue.name} className="concierge_restaurant_img"
+                              <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" loading="lazy" decoding="async" src={venue.coverImage} alt={venue.name} className="concierge_restaurant_img"
                                 onError={(e) => { e.target.src = '/images/venues/furia/cover.jpg'; }}
                               />
                               <span className="concierge_venue_city_badge">{venue.area}</span>

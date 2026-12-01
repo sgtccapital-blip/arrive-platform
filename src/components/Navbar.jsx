@@ -1,3 +1,4 @@
+import Img from './Img';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { Crown, Ticket, Camera } from 'lucide-react';
@@ -72,7 +73,7 @@ export const Navbar = ({
         onClick={handleLogoClick}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <img 
+          <Img sizes="180px" 
             src="/images/hangout-logo-sm.png" 
             alt="Hangout Panamá" 
             className="nav_logo_image"

@@ -1,3 +1,4 @@
+import Img from './Img';
 import React from 'react';
 import { MapPin } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -50,7 +51,7 @@ export const HeroBanner = ({ hubInfo, locale = 'es' }) => {
 
             {/* Title with flaming hearts on both sides */}
             <div className="hero_title_row">
-              <img 
+              <Img 
                 loading="eager" 
                 fetchpriority="high"
                 src="/images/hangout-star.svg" 
@@ -82,7 +83,7 @@ export const HeroBanner = ({ hubInfo, locale = 'es' }) => {
                   </span>
                 )}
               </div>
-              <img 
+              <Img 
                 loading="eager" 
                 fetchpriority="high"
                 src="/images/hangout-star.svg" 

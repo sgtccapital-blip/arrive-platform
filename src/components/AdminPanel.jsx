@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
@@ -254,7 +255,7 @@ export const AdminPanel = () => {
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                          <img loading="lazy" decoding="async" 
+                          <Img sizes="48px" loading="lazy" decoding="async" 
                             src={evt.image} 
                             alt={evt.title} 
                             style={{ width: '48px', height: '48px', borderRadius: 'var(--radius-sm)', objectFit: 'cover' }}
@@ -475,7 +476,7 @@ export const AdminPanel = () => {
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                          <img loading="lazy" decoding="async" 
+                          <Img sizes="48px" loading="lazy" decoding="async" 
                             src={ben.image} 
                             alt={ben.partner} 
                             style={{ width: '48px', height: '48px', borderRadius: 'var(--radius-sm)', objectFit: 'cover' }}

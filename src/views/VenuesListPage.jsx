@@ -1,3 +1,4 @@
+import Img from '../components/Img';
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { MapPin, Crown, Utensils, Music, ChevronRight, ExternalLink, Sparkles, Wine, Building } from 'lucide-react';
@@ -26,10 +27,10 @@ export const VenuesListPage = ({ locale = 'es' }) => {
             <div className="heading_flex">
               {/* Title with animated Disco Ball gifs on both sides */}
               <div className="hero_title_row">
-                <img 
+                <Img 
                   loading="eager" 
                   decoding="async"
-                  src="/images/gifs/Discoball.gif" 
+                  src="/images/gifs/discoball.webp" 
                   alt="Disco Ball Hangout Izquierda" 
                   className="heart_title_flame left hero_gif_discoball" 
                   width="60"
@@ -38,10 +39,10 @@ export const VenuesListPage = ({ locale = 'es' }) => {
                 <h1 className="is-center hero_title_text">
                   {locale === 'es' ? 'Clubs, Rooftops & Restaurantes en Panamá' : 'Clubs, Rooftops & Restaurants in Panama'}
                 </h1>
-                <img 
+                <Img 
                   loading="eager" 
                   decoding="async"
-                  src="/images/gifs/Discoball.gif" 
+                  src="/images/gifs/discoball.webp" 
                   alt="Disco Ball Hangout Derecha" 
                   className="heart_title_flame right hero_gif_discoball" 
                   width="60"
@@ -79,7 +80,7 @@ export const VenuesListPage = ({ locale = 'es' }) => {
               className="venues_list_card"
             >
               <div className="venues_list_card_img_wrap">
-                <img 
+                <Img sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px" 
                   src={venue.coverImage} 
                   alt={`${venue.name} — ${venue.category} en ${venue.area}, Panamá`}
                   className="venues_list_card_img"

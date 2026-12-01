@@ -1,3 +1,4 @@
+import Img from './Img';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { 
@@ -165,7 +166,7 @@ export const BookVipModal = () => {
                   borderRadius: 'var(--radius-md)',
                   marginBottom: '1.75rem'
                 }}>
-                  <img loading="lazy" decoding="async"
+                  <Img sizes="60px" loading="lazy" decoding="async"
                     src={currentEvent.image}
                     alt={currentEvent.title}
                     style={{ width: '60px', height: '60px', borderRadius: 'var(--radius-sm)', objectFit: 'cover' }}
