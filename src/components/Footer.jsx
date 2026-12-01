@@ -236,7 +236,7 @@ export const Footer = ({ locale = 'es', navigate }) => {
                 </svg>
               </a>
               <a 
-                href="https://wa.me/50760000000" 
+                href="https://wa.me/50763633659" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="arrive_social_icon_btn arrive_whatsapp_btn"

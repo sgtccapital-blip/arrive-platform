@@ -227,7 +227,7 @@ export const InfoPage = ({ pageSlug = 'cookies', locale = 'es' }) => {
             </a>
           ) : (
             <a
-              href="https://wa.me/50760000000?text=Hola%20Hangout,%20tengo%20una%20consulta%20general"
+              href="https://wa.me/50763633659?text=Hola%20Hangout,%20tengo%20una%20consulta%20general"
               target="_blank"
               rel="noopener noreferrer"
               className="arrive_cta_button primary"

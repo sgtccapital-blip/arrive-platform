@@ -218,7 +218,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '3. Cómo Postularte',
-          text: 'Envía tu currículum, enlace a tu perfil de Instagram o portafolio profesional a careers@hangoutpanama.com o comunícate vía WhatsApp al +507 6000-0000 con el asunto "Candidatura HANGOUT 2026".'
+          text: 'Envía tu currículum, enlace a tu perfil de Instagram o portafolio profesional a careers@hangoutpanama.com o comunícate vía WhatsApp al +507 6363-3659 con el asunto "Candidatura HANGOUT 2026".'
         }
       ]
     },
@@ -250,7 +250,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '3. How to Apply',
-          text: 'Send your resume and portfolio or Instagram profile to careers@hangoutpanama.com or message our team via WhatsApp at +507 6000-0000 with the subject "HANGOUT Career 2026".'
+          text: 'Send your resume and portfolio or Instagram profile to careers@hangoutpanama.com or message our team via WhatsApp at +507 6363-3659 with the subject "HANGOUT Career 2026".'
         }
       ]
     }
@@ -324,7 +324,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '2. Hangout Concierge VIP 24/7',
-          text: 'Línea directa para reservas de mesas VIP, yates, transporte privado y confirmación de eventos: WhatsApp +507 6000-0000 | concierge@hangoutpanama.com'
+          text: 'Línea directa para reservas de mesas VIP, yates, transporte privado y confirmación de eventos: WhatsApp +507 6363-3659 | concierge@hangoutpanama.com'
         },
         {
           heading: '3. Red de Venues Oficiales',
@@ -348,7 +348,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '2. Hangout VIP Concierge 24/7',
-          text: 'Dedicated line for VIP table reservations, yachts, chauffeur service, and event passes: WhatsApp +507 6000-0000 | concierge@hangoutpanama.com'
+          text: 'Dedicated line for VIP table reservations, yachts, chauffeur service, and event passes: WhatsApp +507 6363-3659 | concierge@hangoutpanama.com'
         },
         {
           heading: '3. Official Venues Network',

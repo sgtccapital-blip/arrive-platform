@@ -210,7 +210,7 @@ export const MenuDrawer = ({ isOpen, onClose, route }) => {
             {/* 5. WhatsApp VIP 24/7 */}
             <div className="menu_item_row">
               <a 
-                href="https://wa.me/50760000000?text=Hola%20Hangout%20Concierge,%20deseo%20asistencia%20VIP" 
+                href="https://wa.me/50763633659?text=Hola%20Hangout%20Concierge,%20deseo%20asistencia%20VIP" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="menu_main_link whatsapp_link"

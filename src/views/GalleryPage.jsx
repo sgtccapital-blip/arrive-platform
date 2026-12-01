@@ -679,7 +679,7 @@ export const GalleryPage = ({ locale = 'es', navigate }) => {
                   : 'Our visual team captures hundreds of shots weekly. Reach out directly on WhatsApp with the club and date to request your full photo set.'}
               </p>
               <a 
-                href="https://wa.me/50760000000?text=Hola%20Hangout,%20estoy%20buscando%20mis%20fotos%20de%20la%20noche"
+                href="https://wa.me/50763633659?text=Hola%20Hangout,%20estoy%20buscando%20mis%20fotos%20de%20la%20noche"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="gallery_tip_whatsapp_btn"

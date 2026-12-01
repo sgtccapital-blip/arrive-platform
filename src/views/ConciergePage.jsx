@@ -58,7 +58,7 @@ export const ConciergePage = ({ locale = 'es' }) => {
         : `Hello Hangout Concierge! I would like to request the service of: ${formData.serviceType} under ${formData.name || 'VIP Guest'}.${formData.specialRequests ? ` Details: ${formData.specialRequests}` : ''}`);
     }
     trackWhatsApp('concierge', { category: selectedCategory, service: formData.serviceType });
-    window.open(`https://wa.me/50760000000?text=${encodeURIComponent(defaultMsg)}`, '_blank');
+    window.open(`https://wa.me/50763633659?text=${encodeURIComponent(defaultMsg)}`, '_blank');
   };
 
   const serviceCategories = [

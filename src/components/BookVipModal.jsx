@@ -97,7 +97,7 @@ export const BookVipModal = () => {
         : `Hello Hangout Concierge! I want to confirm the VIP Table reservation (${reservationRef || 'VIP'}) in ${zoneName} for "${currentEvent?.title}" on ${currentEvent?.date} under the name of ${formData.name}.`
     );
     trackWhatsApp('vip_booking', { event_title: currentEvent?.title, venue: currentEvent?.location, zone: selectedZone });
-    window.open(`https://wa.me/50760000000?text=${text}`, '_blank');
+    window.open(`https://wa.me/50763633659?text=${text}`, '_blank');
   };
 
   return (

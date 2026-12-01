@@ -75,7 +75,7 @@ export const ServicesModal = () => {
       defaultMsg = msg || `Hola Hangout Concierge! Me interesa solicitar el servicio de: ${formData.serviceType} a nombre de ${formData.name || 'Cliente VIP'}.${formData.specialRequests ? ` Detalles: ${formData.specialRequests}` : ''}`;
     }
     trackWhatsApp('concierge', { category: selectedCategory, service: formData.serviceType });
-    window.open(`https://wa.me/50760000000?text=${encodeURIComponent(defaultMsg)}`, '_blank');
+    window.open(`https://wa.me/50763633659?text=${encodeURIComponent(defaultMsg)}`, '_blank');
   };
 
   return (
