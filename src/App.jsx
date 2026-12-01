@@ -34,6 +34,7 @@ import { INFO_PAGES } from './data/infoPagesData';
 
 import { useRouter } from './router/useRouter';
 import CookieNotice from './components/CookieNotice';
+import { galleryTitle } from './seo/titles';
 import { trackPageView, trackEvent, trackWhatsApp, isWhatsAppUrl } from './lib/analytics';
 import { updateHeadMetadata } from './seo/HeadManager';
 import { 
@@ -51,6 +52,7 @@ export const App = () => {
     allEvents: events, 
     venues,
     filteredEvents, 
+    upcomingEvents = [],
     notification,
     selectedEvent,
     setSelectedEvent,
@@ -315,8 +317,8 @@ export const App = () => {
     } else if (isGalleryPage) {
       updateHeadMetadata({
         title: isEs
-          ? 'Galería de Fotos Exclusiva • Hangout Girls & Nightlife | HANGOUT Panamá'
-          : 'Girls & Nightlife Photo Gallery • High-Res Downloads | HANGOUT Panama',
+          ? galleryTitle(true)
+          : galleryTitle(false),
         description: isEs
           ? 'Descarga fotos oficiales en alta resolución 4K de fiestas y eventos en Furia, Piano Bar, Terraplén y Casco Viejo. Galería exclusiva para modelos y chicas Hangout.'
           : 'Download uncompressed 4K official photos from parties at Furia, Piano Bar, Terraplén and Casco Viejo. Exclusive gallery for Hangout models and guests.',
@@ -509,16 +511,39 @@ export const App = () => {
                       border: '1px dashed rgba(255,255,255,0.1)'
                     }}>
                       <Calendar size={36} color="#888888" style={{ margin: '0 auto 1rem' }} />
-                      <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
-                        {locale === 'es' 
-                          ? 'No se encontraron eventos para este filtro'
-                          : 'No events found for this filter'}
-                      </h3>
-                      <p style={{ fontSize: '0.88rem' }}>
-                        {locale === 'es'
-                          ? 'Prueba seleccionando "TODOS LOS EVENTOS" o "TODOS LOS DÍAS".'
-                          : 'Try selecting "ALL EVENTS" or "ALL DAYS".'}
-                      </p>
+                      {upcomingEvents.length === 0 ? (
+                        <>
+                          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
+                            {isEs ? 'La próxima cartelera se anuncia muy pronto' : 'The next lineup is coming very soon'}
+                          </h3>
+                          <p style={{ fontSize: '0.88rem', maxWidth: '420px', margin: '0 auto 1.25rem' }}>
+                            {isEs
+                              ? 'Escríbenos por WhatsApp y te contamos qué hay esta semana, lista de invitados y mesas VIP.'
+                              : 'Message us on WhatsApp for this week’s plans, guest list and VIP tables.'}
+                          </p>
+                          <a
+                            className="btn-primary"
+                            data-track="home_no_events"
+                            href={`https://wa.me/50763633659?text=${encodeURIComponent(isEs ? 'Hola Hangout! ¿Qué eventos hay esta semana?' : 'Hi Hangout! What events are on this week?')}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{ display: 'inline-flex', justifyContent: 'center' }}
+                          >
+                            {isEs ? 'Ver planes por WhatsApp' : 'Get plans on WhatsApp'}
+                          </a>
+                        </>
+                      ) : (
+                        <>
+                          <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: '#ffffff' }}>
+                            {isEs ? 'No se encontraron eventos para este filtro' : 'No events found for this filter'}
+                          </h3>
+                          <p style={{ fontSize: '0.88rem' }}>
+                            {isEs
+                              ? 'Prueba seleccionando "TODOS LOS EVENTOS" o "TODOS LOS DÍAS".'
+                              : 'Try selecting "ALL EVENTS" or "ALL DAYS".'}
+                          </p>
+                        </>
+                      )}
                     </div>
                   ) : (
                     filteredEvents.map((evt) => (

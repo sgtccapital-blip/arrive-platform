@@ -3,6 +3,7 @@
 // Dynamically synchronizes document title, canonical, meta, OG & JSON-LD
 // =========================================================================
 
+import { clampDescription } from './titles.js';
 import { BASE_CANONICAL_URL } from '../data/seoModels';
 import { buildPageGraph } from './schemaGenerator';
 import { getAlternatePath } from './i18n';
@@ -60,7 +61,7 @@ export const updateHeadMetadata = ({
       metaDesc.name = 'description';
       document.head.appendChild(metaDesc);
     }
-    metaDesc.content = description;
+    metaDesc.content = clampDescription(description);
   }
 
   // 3. Robots

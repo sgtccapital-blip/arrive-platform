@@ -133,7 +133,7 @@ export const parseGuides = (md) => {
       category,
       categorySlug: cat.slug,
       keyword: field(block, 'Keyword principal propuesta'),
-      seoTitle: field(block, 'SEO title').replace(/\|\s*HangOut$/, '| HangOut Panamá'),
+      seoTitle: field(block, 'SEO title').replace(/\s*\|\s*HangOut$/i, ''), // brand added by withBrand() at render time
       seoDescription: field(block, 'Meta description'),
       intent: field(block, 'Intención'),
       dynamic: /^Dinámica/.test(field(block, 'Tipo de actualización')),

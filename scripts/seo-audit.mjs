@@ -5,6 +5,10 @@
 
 import fs from 'fs';
 import { INITIAL_EVENTS } from '../src/data/initialData.js';
+import { isPastEvent } from '../src/lib/eventDates.js';
+
+// Ended events are archived as noindex pages and leave the events sitemap.
+const UPCOMING_EVENTS = INITIAL_EVENTS.filter(e => e.indexable !== false && e.slug && !isPastEvent(e));
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -60,7 +64,11 @@ export const runSeoAudit = () => {
     if (fs.existsSync(smPath)) {
       const content = fs.readFileSync(smPath, 'utf-8');
       assert(content.includes('<?xml version="1.0"'), `${sm} tiene cabecera XML válida`);
-      assert(content.includes('https://hangoutpanama.com/'), `${sm} contiene URLs canónicas de HANGOUT`);
+      if (sm === 'sitemap-events.xml' && UPCOMING_EVENTS.length === 0) {
+        assert(!/<loc>/.test(content), `${sm} vacío porque no hay eventos próximos`);
+      } else {
+        assert(content.includes('https://hangoutpanama.com/'), `${sm} contiene URLs canónicas de HANGOUT`);
+      }
     }
   });
 

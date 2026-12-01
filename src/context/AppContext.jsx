@@ -1,3 +1,4 @@
+import { isPastEvent } from '../lib/eventDates';
 import { trackEvent } from '../lib/analytics';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { INITIAL_EVENTS } from '../data/initialData';
@@ -239,19 +240,14 @@ export const AppProvider = ({ children }) => {
     showToast('Beneficio eliminado.', 'info');
   };
 
-  // Hide events that already ended (eventDate + 8h covers late-night parties).
+  // Hide events that already ended (end time from the event's schedule).
   // Re-evaluated every 10 minutes so an open tab doesn't keep stale events.
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 10 * 60 * 1000);
     return () => clearInterval(id);
   }, []);
-  const EVENT_GRACE_MS = 8 * 60 * 60 * 1000;
-  const upcomingEvents = events.filter(evt => {
-    if (!evt.eventDate) return true;
-    const start = new Date(evt.eventDate).getTime();
-    return Number.isNaN(start) || start + EVENT_GRACE_MS > now;
-  });
+  const upcomingEvents = events.filter(evt => !isPastEvent(evt, now));
 
   // Filtered events
   const filteredEvents = upcomingEvents.filter(evt => {
@@ -336,7 +332,8 @@ export const AppProvider = ({ children }) => {
       saveBenefit,
       deleteBenefit,
       resetToDefaults,
-      filteredEvents
+      filteredEvents,
+      upcomingEvents
     }}>
       {children}
     </AppContext.Provider>

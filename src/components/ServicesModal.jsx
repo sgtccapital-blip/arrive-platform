@@ -60,7 +60,9 @@ export const ServicesModal = () => {
 
     trackEvent('concierge_request_submit', { category: selectedCategory, service: formData.serviceType });
     setIsSent(true);
-    showToast('¡Solicitud recibida! Nuestro equipo de Concierge se comunicará contigo.', 'success');
+    // Nothing is stored server-side: the request only reaches the team via WhatsApp.
+    openWhatsAppConcierge();
+    showToast('Envía el mensaje en WhatsApp para completar tu solicitud.', 'info');
   };
 
   const openWhatsAppConcierge = (msg) => {
@@ -491,10 +493,10 @@ export const ServicesModal = () => {
               </div>
 
               <h3 style={{ fontSize: '1.65rem', fontWeight: '900', color: '#fff', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
-                ¡Solicitud de Concierge Recibida!
+                Último paso: envíala por WhatsApp
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: '440px', margin: '0 auto 1.75rem', lineHeight: '1.6' }}>
-                Tu solicitud de <strong>{formData.serviceType}</strong> ha sido enviada al equipo VIP de <strong>Hangout Panamá</strong>. Te escribiremos de inmediato vía WhatsApp para coordinar los detalles.
+                Tu solicitud de <strong>{formData.serviceType}</strong> <strong>aún no nos llega</strong>. Envía el mensaje que abrimos en WhatsApp y el equipo de <strong>Hangout Panamá</strong> coordina los detalles contigo. Si WhatsApp no se abrió, toca el botón.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '320px', margin: '0 auto' }}>
@@ -504,7 +506,7 @@ export const ServicesModal = () => {
                   style={{ justifyContent: 'center', gap: '0.5rem' }}
                 >
                   <MessageCircle size={16} />
-                  <span>Abrir WhatsApp Ahora</span>
+                  <span>Enviar por WhatsApp</span>
                 </button>
 
                 <button

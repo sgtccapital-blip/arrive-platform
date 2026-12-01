@@ -9,6 +9,10 @@ import { getEditorialPage, editorialHtml, escapeHtml } from '../src/seo/editoria
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { INITIAL_EVENTS } from '../src/data/initialData.js';
+import { isPastEvent, eventEndMs, toPanamaIso } from '../src/lib/eventDates.js';
+import { INITIAL_VENUES } from '../src/data/venuesData.js';
+import { enrichVenueSeo } from '../src/data/seoModels.js';
+import { withBrand, clampDescription, restaurantTitle, galleryTitle } from '../src/seo/titles.js';
 import { getGuidesPage, guidesHtml, getAllGuidePaths, BLOG_TO_GUIDE_REDIRECTS } from '../src/seo/guides.js';
 import { parseRoute } from '../src/router/routes.js';
 
@@ -256,7 +260,10 @@ const VENUES = [
 
 // Events come straight from the app's data so prerendered pages and the live
 // cartelera never drift apart.
-const EVENTS = INITIAL_EVENTS
+// Events that already ended at build time move to the archive below: their URLs
+// stay alive as noindex pages and drop out of the sitemap and listings.
+const BUILD_TIME = Date.now();
+const ALL_DATA_EVENTS = INITIAL_EVENTS
   .filter(e => e.indexable !== false && e.slug)
   .map(e => ({
     ...e,
@@ -265,6 +272,7 @@ const EVENTS = INITIAL_EVENTS
     description: e.seoDescription || e.description || '',
     perkHeadline: e.perkHeadline || ''
   }));
+const EVENTS = ALL_DATA_EVENTS.filter(e => !isPastEvent(e, BUILD_TIME));
 
 // English meta description for events (event copy in the data is Spanish-only).
 const englishEventDescription = (e) => {
@@ -279,7 +287,7 @@ const ARCHIVE_PATH = path.join(ROOT_DIR, 'src/data/eventArchive.json');
 const readArchive = () => { try { return JSON.parse(fs.readFileSync(ARCHIVE_PATH, 'utf-8')); } catch { return []; } };
 const archive = readArchive();
 const currentSlugs = new Set(EVENTS.map(e => e.slug));
-EVENTS.forEach(e => {
+ALL_DATA_EVENTS.forEach(e => {
   const entry = { slug: e.slug, title: e.title, venueSlug: e.venueSlug, venueName: e.venueName, date: e.date, eventDate: e.eventDate, image: e.image };
   const i = archive.findIndex(a => a.slug === e.slug);
   if (i >= 0) archive[i] = entry; else archive.push(entry);
@@ -533,7 +541,8 @@ export const prerenderAllPages = async () => {
 
       pagesToPrerender.push({
         relPath: `${loc}/venues/${v.slug}/`,
-        title: isEs ? `${v.name} — ${v.area} Panamá | Menú, Eventos & VIP` : `${v.name} — ${v.area} Panama City | Menu, Events & VIP`,
+        // Same title the app sets after hydration (src/data/seoModels.js).
+        title: enrichVenueSeo(INITIAL_VENUES.find(x => x.slug === v.slug) || v, loc).seoTitle,
         description: isEs 
           ? `Menú oficial y reservas en ${v.name}: ${v.tagline}. Horarios: Cena ${v.dinnerTime}, Fiesta ${v.partyTime}. Dirección: ${v.address}.` 
           : `Official menu and VIP booking at ${v.name}: ${v.tagline}. Dinner ${v.dinnerTime}, Party ${v.partyTime}. Address: ${v.address}.`,
@@ -591,7 +600,7 @@ export const prerenderAllPages = async () => {
     VENUES.forEach(v => {
       pagesToPrerender.push({
         relPath: `${loc}/restaurants/${v.slug}/`,
-        title: isEs ? `Restaurante ${v.name} — Cena Gourmet & Coctelería en ${v.area} | HANGOUT` : `${v.name} Restaurant — Gourmet Dinner in ${v.area} | HANGOUT`,
+        title: restaurantTitle(v, isEs),
         description: isEs ? `Reserva mesa en ${v.name} en ${v.area}. Servicio de cena: ${v.dinnerTime}. ${v.cuisine}.` : `Book dinner table at ${v.name} in ${v.area}, Panama. Dinner service ${v.dinnerTime}.`,
         h1: `Restaurante ${v.name} (${v.area})`,
         intro: `Gastronomía de autor: ${v.cuisine}. Horario de cena: ${v.dinnerTime}.`,
@@ -648,8 +657,8 @@ export const prerenderAllPages = async () => {
     pagesToPrerender.push({
       relPath: `${loc}/galeria/`,
       title: isEs 
-        ? 'Galería de Fotos Exclusiva • Hangout Girls & Nightlife | HANGOUT Panamá' 
-        : 'Girls & Nightlife Photo Gallery • High-Res Downloads | HANGOUT Panama',
+        ? galleryTitle(true)
+        : galleryTitle(false),
       description: isEs 
         ? 'Descarga fotos oficiales en alta resolución 4K de fiestas y eventos en Furia, Piano Bar, Terraplén y Casco Viejo. Galería exclusiva para modelos y chicas Hangout.' 
         : 'Download uncompressed 4K official photos from parties at Furia, Piano Bar, Terraplén and Casco Viejo. Exclusive gallery for Hangout models and guests.',
@@ -896,6 +905,7 @@ export const prerenderAllPages = async () => {
         name: e.title,
         description: e.description,
         startDate: e.eventDate ? (/Z$|[+-]\d{2}:\d{2}$/.test(e.eventDate) ? e.eventDate : `${e.eventDate}-05:00`) : undefined,
+        endDate: toPanamaIso(eventEndMs(e)),
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
         image: e.image ? [abs(e.image)] : undefined,
@@ -975,7 +985,7 @@ export const prerenderAllPages = async () => {
       : '';
     const noindex = page.noindex || /\/panama\/(?:nightlife|clubs|rooftops|casco-antiguo|casco-viejo|parties|restaurants|events)/.test('/'+page.relPath);
     customizedHtml = customizedHtml.replace(/<meta\s+(?:name|property)="(?:title|keywords|description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, '');
-    customizedHtml = customizedHtml.replace('</head>', `<meta name="description" content="${escapeHtml(page.description)}"/><meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"/><meta property="og:title" content="${escapeHtml(page.title)}"/><meta property="og:description" content="${escapeHtml(page.description)}"/><meta property="og:url" content="${ogUrl}"/><meta property="og:site_name" content="HANGOUT Panamá"/><meta property="og:type" content="${editorial?.post || gp?.kind === 'article' ? 'article':'website'}"/><meta property="og:image" content="${ogImage}"/>${ogImageMeta}<meta property="og:image:alt" content="${escapeHtml(page.title)}"/><meta property="og:locale" content="${pageLocale==='es'?'es_PA':'en_US'}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image:alt" content="${escapeHtml(page.title)}"/><meta name="twitter:image" content="${ogImage}"/><meta name="twitter:title" content="${escapeHtml(page.title)}"/><meta name="twitter:description" content="${escapeHtml(page.description)}"/>\n</head>`);
+    customizedHtml = customizedHtml.replace('</head>', `<meta name="description" content="${escapeHtml(clampDescription(page.description))}"/><meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"/><meta property="og:title" content="${escapeHtml(page.title)}"/><meta property="og:description" content="${escapeHtml(clampDescription(page.description))}"/><meta property="og:url" content="${ogUrl}"/><meta property="og:site_name" content="HANGOUT Panamá"/><meta property="og:type" content="${editorial?.post || gp?.kind === 'article' ? 'article':'website'}"/><meta property="og:image" content="${ogImage}"/>${ogImageMeta}<meta property="og:image:alt" content="${escapeHtml(page.title)}"/><meta property="og:locale" content="${pageLocale==='es'?'es_PA':'en_US'}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image:alt" content="${escapeHtml(page.title)}"/><meta name="twitter:image" content="${ogImage}"/><meta name="twitter:title" content="${escapeHtml(page.title)}"/><meta name="twitter:description" content="${escapeHtml(clampDescription(page.description))}"/>\n</head>`);
     customizedHtml = customizedHtml.replace('</head>',  `${hreflangTags}\n${jsonLdTag}\n</head>`);
     const preloadTags = routePreloadTags(page.relPath);
     if (preloadTags) customizedHtml = customizedHtml.replace('</head>', `    ${preloadTags}\n</head>`);

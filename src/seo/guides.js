@@ -3,6 +3,7 @@
 // Single source for the React views, HeadManager metadata and the static
 // prerender, so visible content and structured data always match.
 // =========================================================================
+import { withBrand } from './titles.js';
 import { GUIDES, GUIDE_CATEGORIES } from '../data/guidesData.js';
 
 export const SITE_URL = 'https://hangoutpanama.com';
@@ -79,11 +80,11 @@ const breadcrumbNode = (list) => ({
   itemListElement: list.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: SITE_URL + b.path })),
 });
 
-const ORG = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'HangOut Panamá', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/hangout-logo.png` } };
+const ORG = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'HANGOUT Panamá', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/hangout-logo.png` } };
 const publisher = { '@id': ORG['@id'] };
 
 export const HUB_COPY = {
-  title: 'Guías de Panamá: qué hacer, nightlife, islas y aventura | HangOut Panamá',
+  title: withBrand('Guías de Panamá: qué hacer, nightlife, islas y aventura'),
   h1: 'Guías HangOut de Panamá',
   description: 'Guías prácticas para descubrir Panamá: qué hacer en la ciudad, vida nocturna, playas e islas, aventura y consejos de viaje, con fuentes oficiales.',
   intro: 'Planes urbanos, nightlife, islas, montaña y consejos prácticos. Cada guía enlaza a sus fuentes oficiales y a la agenda publicada en HangOut.',
@@ -116,7 +117,7 @@ export const getGuidesPage = (pathname) => {
     const bc = crumbs([{ name: category.name, path }]);
     return {
       kind: 'category', category, guides: list, path, canonicalUrl: SITE_URL + path,
-      title: `${category.name} en Panamá: guías y planes | HangOut Panamá`,
+      title: withBrand(`${category.name} en Panamá: guías y planes`),
       description: category.description, h1: `Guías de ${category.name.toLowerCase() === 'guías' ? 'viaje práctico' : category.name.toLowerCase()} en Panamá`,
       breadcrumbs: bc, ogType: 'website', image: list[0]?.image,
       schema: [
@@ -136,7 +137,7 @@ export const getGuidesPage = (pathname) => {
   const img = guide.image;
   return {
     kind: 'article', guide, category: cat, path, canonicalUrl: SITE_URL + path,
-    title: guide.seoTitle, description: guide.seoDescription, h1: guide.title,
+    title: withBrand(guide.seoTitle), description: guide.seoDescription, h1: guide.title,
     breadcrumbs: bc, ogType: 'article', image: img, related: relatedGuides(guide),
     schema: [
       ORG,

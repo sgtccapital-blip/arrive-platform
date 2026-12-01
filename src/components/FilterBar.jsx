@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
-import { DAYS_OF_WEEK } from '../data/initialData';
+import { eventStartMs, eventEndMs } from '../lib/eventDates';
 import { Calendar, ChevronDown, Check } from 'lucide-react';
 
 export const FilterBar = () => {
@@ -9,6 +9,7 @@ export const FilterBar = () => {
     setSelectedCity,
     selectedDay,
     setSelectedDay,
+    upcomingEvents = [],
     locale 
   } = useApp();
 
@@ -36,33 +37,47 @@ export const FilterBar = () => {
     };
   }, []);
 
-  // Display label for currently selected day
-  const getSelectedDayLabel = () => {
-    switch (selectedDay) {
-      case 'Miercoles':
-        return isEs ? 'MIÉRCOLES 25 NOV' : 'WEDNESDAY NOV 25';
-      case 'Jueves':
-        return isEs ? 'JUEVES 26 NOV' : 'THURSDAY NOV 26';
-      case 'Viernes':
-        return isEs ? 'VIERNES 27 NOV' : 'FRIDAY NOV 27';
-      case 'Sabado':
-        return isEs ? 'SÁBADO 28 NOV' : 'SATURDAY NOV 28';
-      case 'Domingo':
-        return isEs ? 'DOMINGO 29 NOV' : 'SUNDAY NOV 29';
-      case 'all':
-      default:
-        return isEs ? 'TODOS LOS DÍAS (25 - 29 NOV)' : 'ALL DAYS (NOV 25 - 29)';
-    }
-  };
+  // Day picker is built from the upcoming events, so it never shows a past week.
+  const tz = 'America/Panama';
+  const fmt = (ms, opts) => new Intl.DateTimeFormat(isEs ? 'es-PA' : 'en-US', { timeZone: tz, ...opts }).format(ms);
+  const dayLabel = (ms) => isEs
+    ? `${fmt(ms, { weekday: 'long' })} ${fmt(ms, { day: 'numeric' })} ${fmt(ms, { month: 'short' }).replace('.', '')}`.toUpperCase()
+    : `${fmt(ms, { weekday: 'long' })} ${fmt(ms, { month: 'short' })} ${fmt(ms, { day: 'numeric' })}`.toUpperCase();
+  const clock = (ms) => fmt(ms, { hour: 'numeric', minute: '2-digit', hour12: true }).toUpperCase().replace(/\s?([AP])\.?\s?M\.?/, ' $1M');
+
+  const byDay = new Map();
+  [...upcomingEvents]
+    .map((e) => ({ e, start: eventStartMs(e), end: eventEndMs(e) }))
+    .filter((x) => x.start !== null && x.e.dayOfWeek)
+    .sort((a, b) => a.start - b.start)
+    .forEach((x) => {
+      const d = byDay.get(x.e.dayOfWeek) || { start: x.start, end: x.end, venues: new Set() };
+      d.end = Math.max(d.end, x.end);
+      d.venues.add(x.e.location);
+      byDay.set(x.e.dayOfWeek, d);
+    });
+  const days = [...byDay.entries()];
+  const first = days[0]?.[1].start;
+  const last = days[days.length - 1]?.[1].start;
+  const rangeText = first
+    ? (first === last ? dayLabel(first) : `${fmt(first, { day: 'numeric' })} - ${dayLabel(last).split(' ').slice(1).join(' ')}`)
+    : (isEs ? 'PRÓXIMAMENTE' : 'COMING SOON');
 
   const dayOptions = [
-    { id: 'all', label: isEs ? 'TODOS LOS DÍAS' : 'ALL DAYS', dateText: isEs ? 'Semana 25 - 29 Nov' : 'Week of Nov 25 - 29', note: isEs ? 'Cartelera completa' : 'All events' },
-    { id: 'Miercoles', label: isEs ? 'MIÉRCOLES 25 NOV' : 'WEDNESDAY NOV 25', dateText: '5:00 PM - 04:00 AM', note: 'Furia • Terraplén Rooftop • Piano Bar' },
-    { id: 'Jueves', label: isEs ? 'JUEVES 26 NOV' : 'THURSDAY NOV 26', dateText: '9:00 PM - 04:00 AM', note: 'Furia • Terraplén Rooftop • Piano Bar' },
-    { id: 'Viernes', label: isEs ? 'VIERNES 27 NOV' : 'FRIDAY NOV 27', dateText: '9:00 PM - 04:00 AM', note: 'Furia • Terraplén Rooftop & 002 • Piano Bar' },
-    { id: 'Sabado', label: isEs ? 'SÁBADO 28 NOV' : 'SATURDAY NOV 28', dateText: '10:00 PM - 04:00 AM', note: 'Furia Mansión • Terraplén Piso 002' },
-    { id: 'Domingo', label: isEs ? 'DOMINGO 29 NOV' : 'SUNDAY NOV 29', dateText: '3:00 PM - 12:00 MN', note: 'Terraplén Casco Peatonal' }
+    { id: 'all', label: isEs ? 'TODOS LOS DÍAS' : 'ALL DAYS', dateText: first ? (isEs ? `Próximos días: ${rangeText}` : `Upcoming: ${rangeText}`) : rangeText, note: isEs ? 'Cartelera completa' : 'All events' },
+    ...days.map(([id, d]) => ({
+      id,
+      label: dayLabel(d.start),
+      dateText: `${clock(d.start)} - ${clock(d.end)}`,
+      note: [...d.venues].join(' • ')
+    }))
   ];
+
+  const getSelectedDayLabel = () => {
+    const opt = dayOptions.find((o) => o.id === selectedDay);
+    if (!opt || selectedDay === 'all') return isEs ? `TODOS LOS DÍAS (${rangeText})` : `ALL DAYS (${rangeText})`;
+    return opt.label;
+  };
 
   return (
     <div className="filter_container_row mobile_filter_scroll">

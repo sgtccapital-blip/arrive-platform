@@ -40,7 +40,9 @@ export const ConciergePage = ({ locale = 'es' }) => {
     } catch (err) { console.error(err); }
     trackEvent('concierge_request_submit', { category: selectedCategory, service: formData.serviceType });
     setIsSent(true);
-    showToast(isEs ? '¡Solicitud recibida! Nuestro equipo de Concierge se comunicará contigo.' : 'Request received! Our Concierge team will contact you shortly.', 'success');
+    // Nothing is stored server-side: the request only reaches the team via WhatsApp.
+    openWhatsAppConcierge();
+    showToast(isEs ? 'Envía el mensaje en WhatsApp para completar tu solicitud.' : 'Send the WhatsApp message to complete your request.', 'info');
   };
 
   const openWhatsAppConcierge = (msg) => {
@@ -375,17 +377,17 @@ export const ConciergePage = ({ locale = 'es' }) => {
               <div className="concierge_success_icon">
                 <CheckCircle2 size={32} />
               </div>
-              <h2 className="concierge_success_title">{isEs ? '¡Solicitud de Concierge Recibida!' : 'Concierge Request Received!'}</h2>
+              <h2 className="concierge_success_title">{isEs ? 'Último paso: envíala por WhatsApp' : 'Last step: send it on WhatsApp'}</h2>
               <p className="concierge_success_desc">
                 {isEs ? (
-                  <>Tu solicitud de <strong>{formData.serviceType}</strong> ha sido enviada al equipo VIP de <strong>Hangout Panamá</strong>. Te escribiremos de inmediato vía WhatsApp para coordinar los detalles.</>
+                  <>Tu solicitud de <strong>{formData.serviceType}</strong> <strong>aún no nos llega</strong>. Envía el mensaje que abrimos en WhatsApp y el equipo de <strong>Hangout Panamá</strong> coordina los detalles contigo. Si WhatsApp no se abrió, toca el botón.</>
                 ) : (
-                  <>Your request for <strong>{formData.serviceType}</strong> has been sent to the <strong>Hangout VIP Concierge</strong> team. We will reach out immediately via WhatsApp to coordinate details.</>
+                  <>Your request for <strong>{formData.serviceType}</strong> <strong>has not reached us yet</strong>. Send the message we opened in WhatsApp and the <strong>Hangout Panamá</strong> team will coordinate the details with you. If WhatsApp did not open, tap the button.</>
                 )}
               </p>
               <div className="concierge_success_actions">
                 <button className="btn-primary" onClick={() => openWhatsAppConcierge()} style={{ justifyContent: 'center', gap: '0.5rem' }}>
-                  <MessageCircle size={16} /><span>{isEs ? 'Abrir WhatsApp Ahora' : 'Open WhatsApp Now'}</span>
+                  <MessageCircle size={16} /><span>{isEs ? 'Enviar por WhatsApp' : 'Send on WhatsApp'}</span>
                 </button>
                 <button className="btn-secondary" onClick={() => setIsSent(false)} style={{ justifyContent: 'center' }}>
                   {isEs ? 'Nueva Solicitud' : 'New Request'}

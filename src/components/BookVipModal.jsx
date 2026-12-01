@@ -84,17 +84,21 @@ export const BookVipModal = () => {
     const ref = 'VIP-' + Math.random().toString(36).substring(2, 8).toUpperCase();
     setReservationRef(ref);
     setIsSuccess(true);
-    showToast(isEs ? '¡Solicitud VIP enviada! Nuestro concierge te contactará por WhatsApp.' : 'VIP request sent! Our concierge will contact you on WhatsApp.', 'success');
+    // Nothing is stored server-side: the booking only exists once the guest
+    // sends the WhatsApp message, so open it right away with the details.
+    openWhatsApp(ref);
+    showToast(isEs ? 'Envía el mensaje en WhatsApp para confirmar tu mesa.' : 'Send the WhatsApp message to confirm your table.', 'info');
   };
 
-  const openWhatsApp = () => {
+  const openWhatsApp = (refOverride) => {
+    const bookingRef = typeof refOverride === 'string' ? refOverride : reservationRef;
     const zoneName = selectedZone === 'area-vip' 
       ? (isEs ? 'ÁREA VIP ($600 consumibles + 7% ITBMS = $642.00 total — Incluye 10 entradas)' : 'VIP AREA ($600 minimum spend + 7% ITBMS = $642.00 total — Includes 10 passes)')
       : (isEs ? 'ÁREA MAIN ROOM ($350 consumibles + 7% ITBMS = $374.50 total — Incluye 10 entradas)' : 'MAIN ROOM AREA ($350 minimum spend + 7% ITBMS = $374.50 total — Includes 10 passes)');
     const text = encodeURIComponent(
       isEs
-        ? `Hola Hangout Concierge! Deseo confirmar la reserva de Mesa VIP (${reservationRef || 'VIP'}) en ${zoneName} para el evento "${currentEvent?.title}" el ${currentEvent?.date} a nombre de ${formData.name}.`
-        : `Hello Hangout Concierge! I want to confirm the VIP Table reservation (${reservationRef || 'VIP'}) in ${zoneName} for "${currentEvent?.title}" on ${currentEvent?.date} under the name of ${formData.name}.`
+        ? `Hola Hangout Concierge! Deseo confirmar la reserva de Mesa VIP (${bookingRef || 'VIP'}) en ${zoneName} para el evento "${currentEvent?.title}" el ${currentEvent?.date} a nombre de ${formData.name}.`
+        : `Hello Hangout Concierge! I want to confirm the VIP Table reservation (${bookingRef || 'VIP'}) in ${zoneName} for "${currentEvent?.title}" on ${currentEvent?.date} under the name of ${formData.name}.`
     );
     trackWhatsApp('vip_booking', { event_title: currentEvent?.title, venue: currentEvent?.location, zone: selectedZone });
     window.open(`https://wa.me/50763633659?text=${text}`, '_blank');
@@ -412,13 +416,13 @@ export const BookVipModal = () => {
               </div>
 
               <h3 style={{ fontSize: '1.7rem', fontWeight: '900', color: '#fff', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
-                {isEs ? '¡Solicitud VIP Registrada!' : 'VIP Request Registered!'}
+                {isEs ? 'Último paso: confirma por WhatsApp' : 'Last step: confirm on WhatsApp'}
               </h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', maxWidth: '440px', margin: '0 auto 1.75rem', lineHeight: '1.6' }}>
                 {isEs ? (
-                  <>Referencia: <strong style={{ color: 'var(--accent-red)' }}>{reservationRef}</strong>. Nuestro concierge de <strong>Hangout Panamá</strong> se comunicará contigo de inmediato para confirmar tu mesa.</>
+                  <>Tu mesa <strong>aún no está confirmada</strong>. Envía el mensaje que abrimos en WhatsApp (referencia <strong style={{ color: 'var(--accent-red)' }}>{reservationRef}</strong>) y el concierge de <strong>Hangout Panamá</strong> te confirma la reserva. Si WhatsApp no se abrió, toca el botón.</>
                 ) : (
-                  <>Reference: <strong style={{ color: 'var(--accent-red)' }}>{reservationRef}</strong>. Our <strong>Hangout Panamá</strong> concierge will contact you immediately to confirm your table.</>
+                  <>Your table is <strong>not confirmed yet</strong>. Send the message we opened in WhatsApp (reference <strong style={{ color: 'var(--accent-red)' }}>{reservationRef}</strong>) and the <strong>Hangout Panamá</strong> concierge will confirm it. If WhatsApp did not open, tap the button.</>
                 )}
               </p>
 
@@ -429,7 +433,7 @@ export const BookVipModal = () => {
                   style={{ justifyContent: 'center', gap: '0.5rem' }}
                 >
                   <MessageCircle size={16} />
-                  <span>{isEs ? 'Chat Directo por WhatsApp' : 'Direct WhatsApp Chat'}</span>
+                  <span>{isEs ? 'Enviar por WhatsApp' : 'Send on WhatsApp'}</span>
                 </button>
 
                 <button

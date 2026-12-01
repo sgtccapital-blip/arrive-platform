@@ -1,3 +1,4 @@
+import { withBrand, clampDescription, venueTitleEn, restaurantTitle } from '../seo/titles.js';
 // =========================================================================
 // HANGOUT PLATFORM — SEO CONTENT MODELS & HELPERS
 // Centralized taxonomy, entities enrichment and semantic helpers for Panama
@@ -314,17 +315,16 @@ export const enrichVenueSeo = (venue, locale = 'es') => {
   const canonical = `${BASE_CANONICAL_URL}/${locale}/venues/${slug}/`;
 
   const isEs = locale === 'es';
-  const seoTitle = venue.seoTitle || (
-    isEs
-      ? `${venue.name} — ${venue.area || 'Panamá'} | Eventos, Menú & VIP`
-      : `${venue.name} — ${venue.area || 'Panama City'} | Events, Menu & VIP`
-  );
+  // venue.seoTitle / seoDescription in the data are written in Spanish.
+  const seoTitle = isEs
+    ? withBrand(venue.seoTitle || `${venue.name}, ${venue.area || 'Panamá'}: menú, eventos y VIP`)
+    : venueTitleEn(venue);
 
-  const seoDescription = venue.seoDescription || (
+  const seoDescription = clampDescription((isEs && venue.seoDescription) || (
     isEs
       ? `${venue.tagline || venue.description?.slice(0, 140)} Ubicado en ${venue.address || venue.city}. Reserva tu mesa y conoce su menú y eventos.`
       : `Official profile for ${venue.name} in ${venue.area || 'Panama City'}. Dinner hours, nightlife DJ parties, food & cocktail menu and VIP table reservations.`
-  );
+  ));
 
   return {
     ...venue,
@@ -362,9 +362,7 @@ export const getPlatformRestaurants = (venues = [], locale = 'es') => {
         phone: venue.phone,
         googleMapsUrl: venue.googleMapsUrl,
         cuisine: venue.slug?.includes('furia') ? 'Fusión Japonesa & Robata' : (venue.slug?.includes('primavera') ? 'Fusión Nikkei & Ceviches' : 'Tapas de Autor & Coctelería'),
-        seoTitle: isEs
-          ? `Restaurante ${venue.name} — Cena Gourmet & Coctelería en ${venue.area} | HANGOUT`
-          : `${venue.name} Restaurant — Gourmet Dinner & Mixology in ${venue.area} | HANGOUT`,
+        seoTitle: restaurantTitle(venue, isEs),
         seoDescription: isEs
           ? `Reserva tu mesa en el restaurante de ${venue.name} en ${venue.area}. Horario de cena: ${venue.dinnerTime || '5:00 PM - 10:00 PM'}. Revisa el menú y cócteles de autor.`
           : `Book your dinner table at ${venue.name} in ${venue.area}, Panama. Dinner service ${venue.dinnerTime || '5:00 PM - 10:00 PM'}. Explore menu and signature drinks.`
