@@ -1,3 +1,4 @@
+import { trackEvent } from '../lib/analytics';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { INITIAL_EVENTS } from '../data/initialData';
 import { INITIAL_VENUES } from '../data/venuesData';
@@ -184,6 +185,7 @@ export const AppProvider = ({ children }) => {
 
   // Action: Claim benefit standalone
   const claimBenefit = (benefit) => {
+    trackEvent('benefit_claim', { benefit_id: benefit.id, partner: benefit.partner || benefit.title });
     if (!claimedBenefits.includes(benefit.id)) {
       setClaimedBenefits(prev => [...prev, benefit.id]);
     }

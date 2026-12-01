@@ -1,3 +1,4 @@
+import { trackEvent } from '../lib/analytics';
 import Img from './Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
@@ -112,6 +113,7 @@ export const EventCard = ({ event }) => {
   // Open venue's Instagram in new tab
   const handleOpenInstagram = (e) => {
     e.stopPropagation();
+    trackEvent('instagram_click', { placement: 'event_card', venue: cleanVenueName });
     window.open(igUrl, '_blank', 'noopener,noreferrer');
   };
 

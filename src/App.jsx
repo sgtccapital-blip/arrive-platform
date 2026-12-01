@@ -33,6 +33,8 @@ import { getBlogPostBySlug } from './data/blogData';
 import { INFO_PAGES } from './data/infoPagesData';
 
 import { useRouter } from './router/useRouter';
+import CookieNotice from './components/CookieNotice';
+import { trackPageView, trackEvent, trackWhatsApp, isWhatsAppUrl } from './lib/analytics';
 import { updateHeadMetadata } from './seo/HeadManager';
 import { 
   SEO_CATEGORY_HUBS, 
@@ -390,6 +392,30 @@ export const App = () => {
     if (route.type === 'not_found' || (isBlogPostPage && !getBlogPostBySlug(route.params.postSlug))) updateHeadMetadata({title: locale === 'es' ? 'Página no encontrada | HANGOUT' : 'Page not found | HANGOUT', description: locale === 'es' ? 'Consulta las guías de Panamá disponibles.' : 'Browse available Panama guides.', pathname: currentPath, locale, robots: 'noindex, follow'});
   }, [currentPath, route.type, route.params?.eventSlug, route.params?.venueSlug, route.hubKey, locale, events, venues]);
 
+  // Analytics: one page_view per SPA route, after the head metadata above has
+  // set the final document.title for this route.
+  useEffect(() => {
+    if (route.type !== 'redirect') trackPageView(currentPath);
+  }, [currentPath, route.type]);
+
+  // Analytics: WhatsApp links anywhere in the app count as leads.
+  useEffect(() => {
+    const onClick = (e) => {
+      const link = e.target.closest && e.target.closest('a[href]');
+      if (!link || !isWhatsAppUrl(link.href)) return;
+      const placement =
+        link.dataset.track ||
+        (link.closest('footer') ? 'footer' : link.closest('[class*="drawer"], [class*="menu_"]') ? 'menu' : 'page');
+      trackWhatsApp(placement);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
+
+  useEffect(() => {
+    if (isBookVipModalOpen) trackEvent('vip_modal_open');
+  }, [isBookVipModalOpen]);
+
   // Ensure scroll is cleanly reset to top on every route/page change
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -563,6 +589,8 @@ export const App = () => {
         route={route}
         currentPath={currentPath}
       />
+
+      <CookieNotice locale={locale} />
 
       {/* Global Notification Toast */}
       {notification && (

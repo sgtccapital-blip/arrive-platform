@@ -11,7 +11,7 @@ export const INFO_PAGES = {
       badge: 'Legal & Transparencia',
       title: 'Política de Cookies',
       subtitle: 'Información clara sobre el uso de cookies, analítica y preferencias de navegación en HANGOUT Platform.',
-      lastUpdated: '15 de Septiembre de 2026',
+      lastUpdated: '1 de Diciembre de 2026',
       sections: [
         {
           heading: '1. ¿Qué son las Cookies?',
@@ -19,7 +19,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '2. Cookies que utilizamos en HANGOUT',
-          text: 'Utilizamos cookies técnicas y estrictamente necesarias para el correcto funcionamiento de la plataforma (como recordar tu idioma seleccionado ES/EN, la ciudad elegida y los pases digitales generados), cookies analíticas anónimas para medir el rendimiento de navegación y optimizar los tiempos de carga, y cookies de personalización de eventos.'
+          text: 'Utilizamos cookies técnicas y estrictamente necesarias para el correcto funcionamiento de la plataforma (como recordar tu idioma seleccionado ES/EN, la ciudad elegida y los pases digitales generados), cookies analíticas de Google Analytics 4 (proveedor: Google LLC) para conocer de forma agregada cuántas personas nos visitan, desde qué país o canal llegan, qué páginas ven y cuánto tiempo permanecen, y cookies de personalización de eventos. No usamos cookies publicitarias ni enviamos a Google tu nombre, teléfono o correo.'
         },
         {
           heading: '3. Finalidad de las Cookies',
@@ -27,7 +27,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '4. Cómo gestionar y desactivar Cookies',
-          text: 'Puedes configurar tu navegador web en cualquier momento para aceptar, bloquear o eliminar cookies instaladas. Si deshabilitas las cookies necesarias, es posible que algunas funciones de descarga de pases QR o recordatorio de idioma no operen con normalidad.'
+          text: 'Al visitar HANGOUT por primera vez puedes aceptar o rechazar las cookies analíticas desde el aviso de cookies; tu elección se guarda en tu dispositivo. Para cambiarla, borra los datos de este sitio en tu navegador y el aviso volverá a aparecer. También puedes configurar tu navegador web en cualquier momento para aceptar, bloquear o eliminar cookies instaladas. Si deshabilitas las cookies necesarias, es posible que algunas funciones de descarga de pases QR o recordatorio de idioma no operen con normalidad.'
         },
         {
           heading: '5. Contacto para dudas de Privacidad y Cookies',
@@ -39,7 +39,7 @@ export const INFO_PAGES = {
       badge: 'Legal & Transparency',
       title: 'Cookie Policy',
       subtitle: 'Clear information on how cookies, analytics, and browsing preferences are used on HANGOUT Platform.',
-      lastUpdated: 'September 15, 2026',
+      lastUpdated: 'December 1, 2026',
       sections: [
         {
           heading: '1. What are Cookies?',
@@ -47,7 +47,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '2. Cookies We Use on HANGOUT',
-          text: 'We use strictly necessary technical cookies to operate our core platform (such as remembering your language choice ES/EN, selected city, and digital passes), anonymous performance cookies, and event personalization cookies.'
+          text: 'We use strictly necessary technical cookies to operate our core platform (such as remembering your language choice ES/EN, selected city, and digital passes), Google Analytics 4 cookies (provider: Google LLC) that tell us, in aggregate, how many people visit, which country or channel they come from, which pages they view and how long they stay, and event personalization cookies. We do not use advertising cookies and never send your name, phone or email to Google.'
         },
         {
           heading: '3. Purpose of Cookies',
@@ -55,7 +55,7 @@ export const INFO_PAGES = {
         },
         {
           heading: '4. How to Manage Cookies',
-          text: 'You can configure your browser at any time to block or delete cookies. If you disable functional cookies, certain interactive features such as instant QR pass generation may experience limitations.'
+          text: 'On your first visit you can accept or reject analytics cookies from the cookie notice; your choice is stored on your device. To change it, clear this site\'s data in your browser and the notice will appear again. You can also configure your browser at any time to block or delete cookies. If you disable functional cookies, certain interactive features such as instant QR pass generation may experience limitations.'
         },
         {
           heading: '5. Contact Information',

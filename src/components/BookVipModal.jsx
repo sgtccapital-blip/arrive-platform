@@ -1,3 +1,4 @@
+import { trackEvent, trackWhatsApp } from '../lib/analytics';
 import Img from './Img';
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
@@ -68,6 +69,8 @@ export const BookVipModal = () => {
       return;
     }
 
+    trackEvent('vip_booking_submit', { event_title: currentEvent?.title, venue: currentEvent?.location, zone: selectedZone });
+
     try {
       confetti({
         particleCount: 100,
@@ -93,6 +96,7 @@ export const BookVipModal = () => {
         ? `Hola Hangout Concierge! Deseo confirmar la reserva de Mesa VIP (${reservationRef || 'VIP'}) en ${zoneName} para el evento "${currentEvent?.title}" el ${currentEvent?.date} a nombre de ${formData.name}.`
         : `Hello Hangout Concierge! I want to confirm the VIP Table reservation (${reservationRef || 'VIP'}) in ${zoneName} for "${currentEvent?.title}" on ${currentEvent?.date} under the name of ${formData.name}.`
     );
+    trackWhatsApp('vip_booking', { event_title: currentEvent?.title, venue: currentEvent?.location, zone: selectedZone });
     window.open(`https://wa.me/50760000000?text=${text}`, '_blank');
   };
 

@@ -4,6 +4,7 @@ import App from './App';
 import { AppProvider } from './context/AppContext';
 import { parseRoute } from './router/routes';
 import { preloadRouteView } from './router/routeViews';
+import { initAnalytics } from './lib/analytics';
 import './styles/pacha-stealth-icons.css';
 import './styles/custom.css';
 import './styles/gallery.css';
@@ -22,6 +23,8 @@ const render = () => {
     </React.StrictMode>
   );
 };
+
+initAnalytics();
 
 // Keep the prerendered (SSG) HTML on screen until the current route's chunk
 // is ready, then mount React in one pass — no blank flash, no layout shift.

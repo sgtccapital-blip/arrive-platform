@@ -1,3 +1,4 @@
+import { trackEvent, trackWhatsApp } from '../lib/analytics';
 import Img from './Img';
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
@@ -57,6 +58,7 @@ export const ServicesModal = () => {
       console.error(err);
     }
 
+    trackEvent('concierge_request_submit', { category: selectedCategory, service: formData.serviceType });
     setIsSent(true);
     showToast('¡Solicitud recibida! Nuestro equipo de Concierge se comunicará contigo.', 'success');
   };
@@ -72,6 +74,7 @@ export const ServicesModal = () => {
     } else {
       defaultMsg = msg || `Hola Hangout Concierge! Me interesa solicitar el servicio de: ${formData.serviceType} a nombre de ${formData.name || 'Cliente VIP'}.${formData.specialRequests ? ` Detalles: ${formData.specialRequests}` : ''}`;
     }
+    trackWhatsApp('concierge', { category: selectedCategory, service: formData.serviceType });
     window.open(`https://wa.me/50760000000?text=${encodeURIComponent(defaultMsg)}`, '_blank');
   };
 
