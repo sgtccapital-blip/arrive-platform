@@ -6,12 +6,12 @@
 
 // Public GA4 web-stream ID (e.g. "G-ABC123XYZ"). It is not a secret.
 // VITE_GA_MEASUREMENT_ID (Vercel env var) overrides it.
-const DEFAULT_MEASUREMENT_ID = '';
+const DEFAULT_MEASUREMENT_ID = 'G-NFL19T48RM';
 
 export const GA_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || DEFAULT_MEASUREMENT_ID).trim();
 
-// Only report from the real site, never from localhost or Vercel previews.
-const PRODUCTION_HOSTS = ['hangoutpanama.com', 'www.hangoutpanama.com', 'arrive-platform-sigma.vercel.app'];
+// Only report from the real domain, never from localhost or *.vercel.app.
+const PRODUCTION_HOSTS = ['hangoutpanama.com', 'www.hangoutpanama.com'];
 
 // Visitors who never answer the cookie notice: analytics on (opt-out model),
 // except where the law requires prior consent (EEA, UK, Switzerland).
