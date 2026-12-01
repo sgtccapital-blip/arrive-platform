@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const BASE_URL = 'https://hangoutpanama.com';
+const DEFAULT_OG_IMAGE = `${BASE_URL}/images/og/hangout-panama.jpg`;
 
 // -------------------------------------------------------------------------
 // Per-route <link rel="modulepreload"> so the code-split view chunk downloads
@@ -842,8 +843,10 @@ export const prerenderAllPages = async () => {
         '@type': 'Organization',
         '@id': `${BASE_URL}/#organization`,
         name: 'Hangout Panamá',
+        alternateName: ['HANGOUT Panamá', 'hangoutpanama.com'],
         url: BASE_URL,
         logo: `${BASE_URL}/images/hangout-logo.png`,
+        sameAs: ['https://www.instagram.com/hangout.panama/', 'https://www.instagram.com/arrivemodels/'],
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Ciudad de Panamá',
@@ -854,7 +857,8 @@ export const prerenderAllPages = async () => {
         '@type': 'WebSite',
         '@id': `${BASE_URL}/${page.relPath.slice(0, 2) || 'es'}/#website`,
         url: `${BASE_URL}/${page.relPath.slice(0, 2) || 'es'}/`,
-        name: 'HANGOUT Platform',
+        name: 'HANGOUT Panamá',
+        alternateName: 'hangoutpanama.com',
         inLanguage: page.relPath.startsWith('en') ? 'en-US' : 'es-PA'
       },
       {
@@ -963,10 +967,15 @@ export const prerenderAllPages = async () => {
     ].filter(Boolean).join('\n    ');
     // All social metadata must agree with the canonical document, before JavaScript.
     const rawImage = page.image || page.venueData?.coverImage || (editorial?.post ? editorial.data?.coverImage : null);
-    const ogImage = rawImage && !/\.svg$/i.test(rawImage) ? (rawImage.startsWith('http') ? rawImage : BASE_URL + rawImage) : `${BASE_URL}/images/hangout-logo.png`;
+    const ogImage = rawImage && !/\.svg$/i.test(rawImage) ? (rawImage.startsWith('http') ? rawImage : BASE_URL + rawImage) : DEFAULT_OG_IMAGE;
+    // The root URL is what people paste in WhatsApp; it previews as the bare domain.
+    const ogUrl = page.relPath === '' ? `${BASE_URL}/` : canonicalUrl;
+    const ogImageMeta = ogImage === DEFAULT_OG_IMAGE
+      ? `<meta property="og:image:secure_url" content="${ogImage}"/><meta property="og:image:type" content="image/jpeg"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>`
+      : '';
     const noindex = page.noindex || /\/panama\/(?:nightlife|clubs|rooftops|casco-antiguo|casco-viejo|parties|restaurants|events)/.test('/'+page.relPath);
     customizedHtml = customizedHtml.replace(/<meta\s+(?:name|property)="(?:title|keywords|description|robots|og:[^"]+|twitter:[^"]+)"[^>]*>/gi, '');
-    customizedHtml = customizedHtml.replace('</head>', `<meta name="description" content="${escapeHtml(page.description)}"/><meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"/><meta property="og:title" content="${escapeHtml(page.title)}"/><meta property="og:description" content="${escapeHtml(page.description)}"/><meta property="og:url" content="${canonicalUrl}"/><meta property="og:type" content="${editorial?.post || gp?.kind === 'article' ? 'article':'website'}"/><meta property="og:image" content="${ogImage}"/><meta property="og:locale" content="${pageLocale==='es'?'es_PA':'en_US'}"/><meta name="twitter:card" content="${ogImage.endsWith('hangout-logo.png') ? 'summary' : 'summary_large_image'}"/><meta name="twitter:image" content="${ogImage}"/><meta name="twitter:title" content="${escapeHtml(page.title)}"/><meta name="twitter:description" content="${escapeHtml(page.description)}"/>\n</head>`);
+    customizedHtml = customizedHtml.replace('</head>', `<meta name="description" content="${escapeHtml(page.description)}"/><meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}"/><meta property="og:title" content="${escapeHtml(page.title)}"/><meta property="og:description" content="${escapeHtml(page.description)}"/><meta property="og:url" content="${ogUrl}"/><meta property="og:site_name" content="HANGOUT Panamá"/><meta property="og:type" content="${editorial?.post || gp?.kind === 'article' ? 'article':'website'}"/><meta property="og:image" content="${ogImage}"/>${ogImageMeta}<meta property="og:image:alt" content="${escapeHtml(page.title)}"/><meta property="og:locale" content="${pageLocale==='es'?'es_PA':'en_US'}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image:alt" content="${escapeHtml(page.title)}"/><meta name="twitter:image" content="${ogImage}"/><meta name="twitter:title" content="${escapeHtml(page.title)}"/><meta name="twitter:description" content="${escapeHtml(page.description)}"/>\n</head>`);
     customizedHtml = customizedHtml.replace('</head>',  `${hreflangTags}\n${jsonLdTag}\n</head>`);
     const preloadTags = routePreloadTags(page.relPath);
     if (preloadTags) customizedHtml = customizedHtml.replace('</head>', `    ${preloadTags}\n</head>`);

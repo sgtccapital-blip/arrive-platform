@@ -40,7 +40,7 @@ export const getEditorialPage = pathname => {
    mainEntityOfPage:{'@type':'WebPage','@id':SITE_URL+path},
    citation:post.sources.map(s=>s.url)
  } : {'@type':'CollectionPage','@id':SITE_URL+path,url:SITE_URL+path,name:h1,description,inLanguage:locale,mainEntity:{'@type':'ItemList',itemListElement:BLOG_POSTS.map((p,i)=>({'@type':'ListItem',position:i+1,name:p[locale].title,url:SITE_URL+blogHref(locale,p.slug)}))}};
- return {kind,locale,post,data,copy,title,description,h1,path,pathname:path,alternateLocales:post&&BLOG_TO_GUIDE_REDIRECTS[post.slug]?['en']:['es','en'],canonicalUrl:SITE_URL+path,ogType:post?'article':'website',ogImage:SITE_URL+'/images/hangout-logo.png',breadcrumbs,mainEntity};
+ return {kind,locale,post,data,copy,title,description,h1,path,pathname:path,alternateLocales:post&&BLOG_TO_GUIDE_REDIRECTS[post.slug]?['en']:['es','en'],canonicalUrl:SITE_URL+path,ogType:post?'article':'website',ogImage:SITE_URL+'/images/og/hangout-panama.jpg',breadcrumbs,mainEntity};
 };
 export const editorialHtml = page => {
  const {locale,post,data,copy,kind}=page;

@@ -125,7 +125,7 @@ export const App = () => {
           pathname: `/${locale}/events/${enriched.slug}/`,
           locale,
           ogType: 'article',
-          ogImage: `${BASE_CANONICAL_URL}${foundEvent.image || '/images/hangout-logo.png'}`,
+          ogImage: `${BASE_CANONICAL_URL}${foundEvent.image || '/images/og/hangout-panama.jpg'}`,
           breadcrumbs: [
             { name: locale === 'es' ? 'Inicio' : 'Home', path: `/${locale}/` },
             { name: locale === 'es' ? 'Eventos' : 'Events', path: `/${locale}/panama/events/` },
@@ -166,7 +166,7 @@ export const App = () => {
           pathname: `/${locale}/venues/${enriched.slug}/`,
           locale,
           ogType: 'restaurant',
-          ogImage: `${BASE_CANONICAL_URL}${foundVenue.coverImage || '/images/hangout-logo.png'}`,
+          ogImage: `${BASE_CANONICAL_URL}${foundVenue.coverImage || '/images/og/hangout-panama.jpg'}`,
           breadcrumbs: [
             { name: locale === 'es' ? 'Inicio' : 'Home', path: `/${locale}/` },
             { name: locale === 'es' ? 'Locales' : 'Venues', path: `/${locale}/venues/` },

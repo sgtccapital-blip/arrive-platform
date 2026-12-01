@@ -42,11 +42,6 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/es/",
-      "permanent": true
-    },
-    {
       "source": "/es/directorio/",
       "destination": "/es/explore/",
       "permanent": true

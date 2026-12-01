@@ -28,7 +28,7 @@ export const updateHeadMetadata = ({
   description,
   canonicalUrl,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1',
-  ogImage = `${BASE_CANONICAL_URL}/images/hangout-logo.png`,
+  ogImage = `${BASE_CANONICAL_URL}/images/og/hangout-panama.jpg`,
   ogType = 'website',
   locale = 'es',
   pathname = '/',
@@ -121,7 +121,7 @@ export const updateHeadMetadata = ({
   setOg('og:image', ogImage);
   setOg('og:type', ogType);
   setOg('og:locale', locale === 'es' ? 'es_PA' : 'en_US');
-  setOg('og:site_name', 'HANGOUT Platform');
+  setOg('og:site_name', 'HANGOUT Panamá');
 
   // 7. Twitter Tags
   const setTwitter = (name, content) => {

@@ -151,7 +151,7 @@ export const AppProvider = ({ children }) => {
       perkCode: event.perkCode || '',
       perkHeadline: event.perkHeadline || '',
       ticketUrl: event.ticketUrl || '',
-      qrCodeData: `https://arrive-platform.app/verify/${event.id}/${guestInfo.email}`,
+      qrCodeData: `https://hangoutpanama.com/verify/${event.id}/${guestInfo.email}`,
       createdAt: new Date().toISOString()
     };
 

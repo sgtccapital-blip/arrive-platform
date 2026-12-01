@@ -12,13 +12,13 @@ export const getOrganizationSchema = () => ({
   '@type': 'Organization',
   '@id': `${BASE_CANONICAL_URL}/#organization`,
   name: 'Hangout Panamá',
-  alternateName: 'HANGOUT Platform Panama',
+  alternateName: ['HANGOUT Panamá', 'Hangout Panama', 'hangoutpanama.com'],
   url: BASE_CANONICAL_URL,
   logo: `${BASE_CANONICAL_URL}/images/hangout-logo.png`,
   description: 'Agencia de modelaje y plataforma de beneficios exclusivos de nightlife, discotecas, rooftops y concierge en Panamá.',
   sameAs: [
-    'https://www.instagram.com/arrivemodels/',
-
+    'https://www.instagram.com/hangout.panama/',
+    'https://www.instagram.com/arrivemodels/'
   ],
   address: {
     '@type': 'PostalAddress',
@@ -35,7 +35,8 @@ export const getWebSiteSchema = (locale = 'es') => ({
   '@type': 'WebSite',
   '@id': `${BASE_CANONICAL_URL}/${locale}/#website`,
   url: `${BASE_CANONICAL_URL}/${locale}/`,
-  name: 'HANGOUT Platform',
+  name: 'HANGOUT Panamá',
+  alternateName: 'hangoutpanama.com',
   description: 'Descubre qué hacer hoy en Panamá, discotecas, rooftops, eventos y reservas VIP.',
   publisher: {
     '@id': `${BASE_CANONICAL_URL}/#organization`
